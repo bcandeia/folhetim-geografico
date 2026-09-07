@@ -33,7 +33,7 @@
   /* ---------- layout shell ---------- */
   .shell{
     display:grid;
-    grid-template-columns:64px 1fr;
+    grid-template-columns:90px 1fr;
     min-height:100vh;
   }
   .rail{
@@ -42,10 +42,10 @@
     height:100vh;
     border-right:1px solid var(--line);
     display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:flex-start;
-    gap:28px;
+    flex-direction:row;
+    align-items:flex-start;
+    justify-content:center;
+    gap:14px;
     padding:28px 0;
   }
   .rail-mark{
@@ -87,20 +87,10 @@
   .rail-nav a:first-child::before{
     content:none;
   }
-  .rail-coord{
-    writing-mode:vertical-rl;
-    font-size:11px;
-    color:var(--ink-soft);
-    font-family:'Archivo',sans-serif;
-    margin-top:auto;
-  }
-
   main{max-width:var(--max); padding:0 32px;}
   section{
     padding:96px 0;
-    border-bottom:1px solid var(--line);
   }
-  section:last-of-type{border-bottom:none;}
   .eyebrow{
     font-size:13px;
     color:var(--ink-soft);
@@ -214,10 +204,8 @@
     align-items:start;
     padding:22px 0;
     border-bottom:1px solid var(--line);
-    text-decoration:none;
     color:var(--ink);
   }
-  .carta:hover .carta-title{color:var(--rust);}
   .carta-code{
     font-family:'Archivo',sans-serif;
     font-size:13px;
@@ -236,11 +224,11 @@
     margin-top:4px;
     max-width:60ch;
   }
-  .carta-go{color:var(--ink-soft); font-size:13px; white-space:nowrap;}
+  .carta-go{color:var(--ink-soft); font-size:13px; white-space:nowrap; text-decoration:none;}
+  .carta-go:hover{color:var(--rust);}
   .carta-go-group{display:flex; flex-direction:column; align-items:flex-end; gap:8px; max-width:220px;}
   .carta-go-group a{color:var(--ink-soft); font-size:13px; white-space:normal; text-align:right; text-decoration:none;}
   .carta-go-group a:hover{color:var(--rust);}
-  .carta.carta-multi:hover .carta-title{color:var(--rust);}
 
   /* ---------- participações ---------- */
   .participacoes-list{margin-top:36px; border-top:1px solid var(--line);}
@@ -251,13 +239,12 @@
     align-items:baseline;
     padding:18px 0;
     border-bottom:1px solid var(--line);
-    text-decoration:none;
     color:var(--ink);
   }
-  .participacao:hover .inst{color:var(--rust);}
-  .participacao .inst{font-family:'Fraunces',serif; font-weight:500; font-size:17px; transition:color .15s ease;}
+  .participacao .inst{font-family:'Fraunces',serif; font-weight:500; font-size:17px;}
   .participacao .org{color:var(--ink-soft); font-weight:400;}
-  .participacao .go{color:var(--ink-soft); font-size:13px; white-space:nowrap;}
+  .participacao .go{color:var(--ink-soft); font-size:13px; white-space:nowrap; text-decoration:none;}
+  .participacao .go:hover{color:var(--rust);}
 
   /* ---------- subgrupos de cartas (técnicas / autorais) ---------- */
   .cartas-sub{margin-top:64px;}
@@ -420,10 +407,12 @@
     section{padding:56px 0;}
     .hero, .split, .pilares, .autora, .contato-grid, .participacao{grid-template-columns:1fr;}
     .split > div:first-child{border-right:none; border-bottom:1px solid var(--line);}
-    .carta{grid-template-columns:1fr; gap:4px;}
-    .carta-go{display:none;}
-    .go{display:none;}
-    .participacao{gap:4px;}
+    .carta{grid-template-columns:1fr; gap:6px;}
+    .carta-go{margin-top:2px;}
+    .carta-go-group{align-items:flex-start; max-width:100%;}
+    .carta-go-group a{text-align:left;}
+    .participacao{gap:6px;}
+    .participacao .go{margin-top:2px;}
     .prologo-wrap{padding:48px 20px 80px;}
     .prologo-nav{padding:18px 20px;}
   }
