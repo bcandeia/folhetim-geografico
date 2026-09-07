@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Se quisermos agir antes que a água suba, precisamos saber por onde ela corre — Folhetim Geográfico</title>
+<meta name="description" content="Se quisermos agir antes que a água suba, precisamos saber por onde ela corre">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<nav class="carta-page-nav">
+  <a href="../index.html#cartas">← Folhetim Geográfico</a>
+  <a href="../index.html#contato">Contato</a>
+</nav>
+
+<div class="carta-page-wrap">
+  <span class="eyebrow">Pilar 1 — Cartas técnicas</span>
+  <h1>Se quisermos agir antes que a água suba, precisamos saber por onde ela corre</h1>
+  <div class="carta-page-body">
+<blockquote>No terceiro fim de semana de maio, o pluviômetro da estação Curado, em Recife, marcou 244mm em 48 horas, praticamente 90% da média histórica do mês inteiro (Agência Brasil, 2025).<br>Na vizinha João Pessoa, o acumulado mensal chegou a 452,6mm até o dia 21, excedendo em 60% a climatologia de maio (O Norte Online, 2025).<br>Em Maceió, várias estações superaram 400mm, com o posto Farol 2 liderando a lista a 412,3mm, mais de 130% da média (Clima ao Vivo, 2025).</blockquote>
+<p>Esses números ilustram dois fatos cruciais:</p>
+<ol><li><strong>Extremos deixaram de ser exceção:</strong> a cada ano as estatísticas de "maior chuva em 24 horas" são reescritas;</li><li><strong>A janela de resposta encolheu:</strong> entre o alerta e o transbordamento, às vezes restam apenas minutos.</li></ol>
+<p>Em abril de 2023 apresentei durante o Simpósio Brasileiro de Sensoriamento Remoto um workflow stand-alone em Python/ArcPy para extrair redes de drenagem diretamente de um Modelo Digital de Elevação (DEM). O coração do modelo cabe em quatro linhas:</p>
+<pre><code>outFlowDirection  = FlowDirection(inFill, &quot;NORMAL&quot;, &quot;&quot;)
+outFlowAccumulation = FlowAccumulation(in_flow_direction_raster, &quot;&quot;, &quot;&quot;)
+outCon = Con(in_conditional_raster, &quot;1&quot;, &quot;&quot;, &quot;VALUE &gt; 150&quot;)
+StreamToFeature(inStreamRaster, in_flow_direction_raster, outStreamFeats, &quot;NO_SIMPLIFY&quot;)</code></pre>
+<p>Automatizar isso libera as equipes municipais para interpretar cenários em vez de "apertar botão", e entrega, em minutos:</p>
+<ul><li><strong>Rede vetorial:</strong> para traçar perfis, medir densidade e identificar obstruções;</li><li><strong>Raster de acumulação:</strong> para sobrepor com chuva observada ou prevista;</li><li><strong>Mapa de direção de fluxo:</strong> insumo direto para modelos hidrodinâmicos (HEC-RAS, SWMM, Iber).</li></ul>
+<h3>Conclusão: do "estado da arte" à arte de salvar vidas</h3>
+<p>O script apresentado no SBSR 2023 comprovou que a tecnologia para mapear, em minutos, o caminho da água já existe — a chuva de 2025 lembra que o tempo para usá-la é AGORA!</p>
+<p><em>A água sobe rápido; que nossas decisões corram mais rápido ainda.</em></p>
+<h3>Ideias de última hora que não viraram post, mas ainda assim podem ajudar muito</h3>
+<p><strong>I. Do algoritmo à rua: diário de campo em três passos</strong></p>
+<p><strong>a. Ajustar a escala</strong></p>
+<ul><li>Substitua SRTM-30m por ALOS-12m ou LiDAR-1m nas zonas críticas;</li><li>Recalibre o flow accumulation: em Recife, 150 células se mostrou limiar adequado para canais perenes, enquanto 50 células capturam linhas de drenagem intermitentes nas periferias — teste-piloto com um mosaico LiDAR-1m disponível publicamente pela APAC e SUDENE no repositório Pernambuco Tridimensional.</li></ul>
+<p><strong>b. Cruzar com dados de risco</strong></p>
+<ul><li>Sobreponha a rede aos cadastros de áreas alagáveis, encostas e infraestrutura sensível (hospitais, escolas, subestações);</li><li>Gere um ranking de microbacias pelo produto: "população exposta" x "acumulação de fluxo".</li></ul>
+<p><strong>c. Publicar e operar</strong></p>
+<ul><li>Hospede as camadas no Portal for ArcGIS ou ArcGIS Online;</li><li>Conecte-as a pluviômetros IoT e alertas do Inmet;</li><li>Configure disparos automáticos (push, SMS, sirene) quando a chuva ≥ X mm/h incide sobre pixel com fa ≥ Y.</li></ul>
+<p><strong>II. Roadmap: o que vem depois do script "1-clique"</strong></p>
+<ul><li><strong>Cenário de mudança climática:</strong> aplique elevações +0,25 m, +0,50 m (nível do mar) e chuvas de retorno 100 anos; reexecute o script e identifique retro escoamento em canais estuarinos.</li><li><strong>Machine Learning para calibração inteligente:</strong> Random Forest ou XGBoost treinado com ocorrências históricas de alagamento + topografia; saída: limiar ótimo por microbacia, ajustado dinamicamente.</li><li><strong>Porta de entrada open-source:</strong> migração para whiteboxTools + rasterio + GeoPandas, evitando dependência de licença; pacote Docker entrega a rede em GeoPackage.</li><li><strong>Integração com gêmeos digitais:</strong> importar o shapefile para plataformas 3D (CityEngine, Unreal Engine) e simular escoamento em tempo real no modelo de cidade.</li></ul>
+<p><strong>III. Cooperação intermunicipal: ninguém segura a enxurrada sozinho</strong></p>
+<p>Chuvas extremas não respeitam limites de município. Bacias costeiras costumam atravessar duas ou três cidades; sirenes instaladas "do lado de cá" precisam conversar com abrigos "do lado de lá".</p>
+<p>Proposta:</p>
+<ul><li><strong>Consórcio de dados:</strong> DEMs LiDAR e pluviômetros consolidados num repositório regional;</li><li><strong>Protocolo único de alertas:</strong> mesma cor, mesmo som, mesmo SMS em toda a Região Metropolitana;</li><li><strong>Grupo de trabalho trimestral:</strong> universidades + Defesa Civil para revisar limiares, indicadores e planos de contingência.</li></ul>
+<blockquote>Se quisermos transformar cada evento recorde em menos manchetes de tragédia, a resposta começa com um mapa confiável de por onde a água corre, e a coragem de compartilhá-lo.</blockquote>
+<h3>Referências</h3>
+<p>AGÊNCIA BRASIL. Recife e Olinda têm alerta de chuvas intensas até quarta-feira. Rádioagência Nacional, Brasília, 19 maio 2025.</p>
+<p>CLIMA AO VIVO. Nordeste sob alerta: chuvas de maio superam médias históricas e provocam problemas. Clima ao Vivo, 21 maio 2025.</p>
+<p>O NORTE ONLINE. Acumulado de chuvas de maio ultrapassa os 450 milímetros em João Pessoa. João Pessoa, 22 maio 2025.</p>
+<p>CANDEIA, Bruna Araujo; SILVA, Nathália de Oliveira; VALDEVINO, Diego da Silva. Extração de redes de drenagem a partir de imagens SRTM com código stand-alone através do ArcPy Package. In: SIMPÓSIO BRASILEIRO DE SENSORIAMENTO REMOTO, 20., 2023, Florianópolis. Anais [...]. São José dos Campos: INPE, 2023.</p>
+<p>AGÊNCIA PERNAMBUCANA DE ÁGUAS E CLIMA (APAC); SUPERINTENDÊNCIA DO DESENVOLVIMENTO DO NORDESTE (SUDENE). Programa Pernambuco Tridimensional (PE3D): base de dados LiDAR 1 m, ortofotos 0,5 m e MDT/MDE do Estado de Pernambuco. Recife: Governo do Estado de Pernambuco, 2016.</p>
+  </div>
+  <div class="carta-page-footer">
+    Carta 4 de 7 — Cartas técnicas. Publicada originalmente no Notion (Folhetim Geográfico) por Bruna Candeia.
+  </div>
+</div>
+
+</body>
+</html>

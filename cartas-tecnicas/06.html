@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avaliação de acesso ao transporte público — Folhetim Geográfico</title>
+<meta name="description" content="Avaliação de acesso ao transporte público">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<nav class="carta-page-nav">
+  <a href="../index.html#cartas">← Folhetim Geográfico</a>
+  <a href="../index.html#contato">Contato</a>
+</nav>
+
+<div class="carta-page-wrap">
+  <span class="eyebrow">Pilar 1 — Cartas técnicas</span>
+  <h1>Avaliação de acesso ao transporte público</h1>
+  <div class="carta-page-body">
+<blockquote>Objetivo: mapear a área atendida pelos pontos de ônibus existentes e compará-la com dados demográficos para avaliar qual parte da cidade precisa mais de acesso ao transporte público.<br>Requisitos de software: ArcGIS Pro; ArcGIS Online; ArcGIS Network Analyst; ArcGIS StreetMap Premium.<br>Requisitos de dados: base cartográfica de bairros; base cartográfica de paradas de ônibus.<br>Etapas: I - Preparar o ambiente de trabalho; II - Mapear o serviço de ônibus existente; III - Gerar áreas de serviço para pontos de ônibus; IV - Enriquecer bairros com dados demográficos; V - Simbolizar a camada enriquecida; VI - Avaliar o mapa para futuros locais de expansão.</blockquote>
+<p><strong>Nota sobre este tutorial:</strong> as capturas de tela originais que acompanhavam cada passo não puderam ser migradas para o site (ficaram hospedadas em um link temporário do Notion). O texto abaixo preserva o passo a passo completo.</p>
+<h3>I. Preparar o ambiente de trabalho</h3>
+<p>Você começará importando os dados de redes de ruas do ArcGIS StreetMap Premium e ativando o conjunto de dados de rede.</p>
+<ol><li>Inicie o ArcGIS Pro com sua conta organizacional licenciada.</li><li>Na guia <strong>Insert</strong>, grupo <strong>Project</strong>, clique em <strong>Import Map</strong> e localize o arquivo do ArcGIS StreetMap Premium (.mxd) na pasta FGDB.</li><li>Na guia <strong>Map</strong>, grupo <strong>Layer</strong>, clique em <strong>Add Data</strong> e localize o <strong>.gdb</strong> na mesma pasta.</li><li>No <strong>.gdb</strong>, abra o item <strong>Routing</strong>.</li><li>Na guia <strong>Analysis</strong>, grupo <strong>Workflows</strong>, clique em <strong>Network Analysis</strong> e confirme que o conjunto de dados de rede ativo é o <strong>Routing_ND</strong> importado no passo anterior.</li></ol>
+<p><em>Nota: sem o StreetMap Premium, é possível usar como fonte de dados o ArcGIS Online (consome créditos, meio crédito por ponto de ônibus, limite de 1.000 pontos por vez) ou seus próprios dados de rua para criar um conjunto de dados de rede com modo de viagem a pé.</em></p>
+<h3>II. Mapear o serviço de ônibus existente</h3>
+<p>Você mapeará os pontos de ônibus atuais em João Pessoa e as áreas da cidade a até 500 metros a pé dessas paradas.</p>
+<ol><li>Acesse o portal de dados abertos de João Pessoa (Filipeia — Mapas da cidade), item SEMOB, e baixe o Shapefile.</li><li>Descompacte o arquivo .zip.</li><li>Na guia <strong>Map</strong>, grupo <strong>Layer</strong>, clique em <strong>Add Data</strong> e abra o arquivo <strong>PARADAS_ONIBUS.shp</strong>.</li><li>Salve o projeto (Ctrl+S).</li></ol>
+<p><em>Nota: algumas cidades disponibilizam dados de transporte público em seus portais de dados abertos; na ausência deles, é possível partir da base do OpenStreetMap.</em></p>
+<h3>III. Gerar áreas de serviço para pontos de ônibus</h3>
+<p>Você gerará áreas de serviço para os pontos de ônibus, representando uma caminhada de 500 metros a partir da rede de ruas — e não de um simples buffer em linha reta, que ignoraria edifícios e outros obstáculos.</p>
+<ol><li>Na guia <strong>Analysis</strong>, grupo <strong>Workflows</strong>, clique em <strong>Network Analysis</strong> → <strong>Service Area</strong>.</li><li>Selecione a nova camada <strong>Service Area</strong> no painel <strong>Contents</strong>.</li><li>Na guia <strong>Service Area Layer</strong>, grupo <strong>Input Data</strong>, clique em <strong>Import Facilities</strong> e escolha a camada <strong>PARADAS_ONIBUS</strong> como <strong>Input Locations</strong>. Aceite os padrões e clique em <strong>OK</strong>.</li><li>Ainda na guia <strong>Service Area Layer</strong>, no grupo <strong>Travel Settings</strong>: defina <strong>Mode</strong> como <strong>Walking Distance</strong>; <strong>Direction</strong> como <strong>Toward facilities</strong>; <strong>Cutoffs</strong> como 0,5.</li><li>No grupo <strong>Output Geometry</strong>: defina <strong>Polygon Detail Level</strong> como <strong>High Precision</strong>; <strong>Boundary Type</strong> como <strong>Dissolve</strong>.</li><li>No grupo <strong>Analysis</strong>, clique em <strong>Run</strong>. Um polígono de área de serviço passa a circundar cada ponto de ônibus — representando as áreas a 500 metros de caminhada de pelo menos uma parada.</li><li>Salve o projeto.</li></ol>
+<p>No mapa resultante, nem todas as partes da cidade são servidas pelas rotas de ônibus existentes — a próxima etapa ajuda a identificar onde expandir o serviço.</p>
+<h3>IV. Enriquecer bairros com dados demográficos</h3>
+<p>Para avaliar as necessidades de transporte público, você mapeará a densidade populacional e o poder de compra da população por bairro.</p>
+<ol><li>Acesse o portal de dados abertos de João Pessoa, item Bairros, e baixe o Shapefile.</li><li>Descompacte e adicione o arquivo <strong>Bairros.shp</strong> ao mapa (guia <strong>Map</strong> → <strong>Add Data</strong>).</li><li>Na guia <strong>Analysis</strong>, grupo <strong>Geoprocessing</strong>, abra a ferramenta <strong>Enrich</strong> (consome 1 crédito por 100 variáveis/feições — neste caso, 64 feições × 2 variáveis = 1,28 créditos).</li><li>Em <strong>Input Features</strong>, escolha <strong>Bairros</strong>. Em <strong>Variables</strong>, adicione: categoria <strong>Population</strong> → <strong>2021 Total Population</strong>; categoria <strong>Income</strong> → <strong>Purchasing Power: Total 2021</strong>.</li><li>Clique em <strong>Run</strong>. Uma nova camada, <strong>Bairros_Enrich</strong>, é adicionada com os atributos enriquecidos.</li><li>Salve o projeto.</li></ol>
+<h3>V. Simbolizar a camada enriquecida</h3>
+<p>Para visualizar os dados demográficos, você criará duas camadas — cada uma representando uma variável diferente, com transparência variável.</p>
+<ol><li>No painel <strong>Contents</strong>, clique no símbolo da camada <strong>Bairros_Enrich</strong> e, no painel <strong>Symbology</strong>, personalize a aparência.</li><li>Na guia <strong>Vary symbology by attribute</strong>, expanda <strong>Transparency</strong>. Em <strong>Field</strong>, escolha <strong>2021 Total Population</strong>; em <strong>Normalization</strong>, escolha <strong>Shape_Area</strong>. A transparência passa a representar a densidade populacional (pessoas / área do bairro).</li><li>Ajuste o intervalo: <strong>High values</strong> = 20%, <strong>Low values</strong> = 100%. Bairros mais densamente povoados aparecem mais nítidos.</li><li>Copie a camada <strong>Bairros_Enrich</strong> e cole-a novamente no mapa. Repita o processo de simbolização, desta vez usando <strong>2021 Purchasing Power: Total</strong> como campo de transparência — os polígonos mais nítidos indicam maior poder de compra.</li><li>Salve o projeto.</li></ol>
+<h3>VI. Avaliar o mapa para futuros locais de expansão</h3>
+<ol><li>No painel <strong>Contents</strong>, selecione simultaneamente as camadas <strong>Bairros_Enrich (Population)</strong> e <strong>Bairros_Enrich (Purchasing)</strong>.</li><li>Na guia <strong>Feature Layer</strong>, grupo <strong>Drawing</strong>, clique em <strong>Masking</strong> e marque <strong>Polygons &lt; Service Area</strong> — isso mascara o mapa pela camada de área de serviço, direcionando a atenção para os lugares sem cobertura de paradas de ônibus.</li><li>Salve o projeto.</li></ol>
+<p>A partir dessa sobreposição de camadas — cobertura de ônibus, densidade populacional e poder de compra — é possível gerar avaliações objetivas sobre onde o acesso ao transporte público mais precisa ser ampliado.</p>
+<h3>Referência</h3>
+<p>ESRI. Assess access to public transit. Disponível em: https://learn.arcgis.com/en/projects/assess-access-to-public-transit/</p>
+  </div>
+  <div class="carta-page-footer">
+    Carta 6 de 7 — Cartas técnicas. Publicada originalmente no Notion (Folhetim Geográfico) por Bruna Candeia.
+  </div>
+</div>
+
+</body>
+</html>

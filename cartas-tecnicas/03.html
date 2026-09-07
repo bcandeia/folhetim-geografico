@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Da Lama ao Caos (Urbano): como transformar lama em dados e dados em políticas públicas — Folhetim Geográfico</title>
+<meta name="description" content="Da Lama ao Caos (Urbano): como transformar lama em dados e dados em políticas públicas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<nav class="carta-page-nav">
+  <a href="../index.html#cartas">← Folhetim Geográfico</a>
+  <a href="../index.html#contato">Contato</a>
+</nav>
+
+<div class="carta-page-wrap">
+  <span class="eyebrow">Pilar 1 — Cartas técnicas</span>
+  <h1>Da Lama ao Caos (Urbano): como transformar lama em dados e dados em políticas públicas</h1>
+  <div class="carta-page-body">
+<blockquote>"Da lama ao caos, do caos à lama..." (Chico Science &amp; Nação Zumbi, 1994)</blockquote>
+<p>Trinta anos depois de ecoar pelas ruas do Recife, esse verso continua atual. A lama já não é apenas metáfora: ela percorre rios, inunda bairros e revela a fragilidade das nossas cidades frente a desastres socioambientais. A boa notícia? Temos satélites em órbita capazes de tornar visível cada gota turva e, a partir disso, orientar ações concretas de prevenção e respostas.</p>
+<h3>O desastre do Rio Doce em perspectiva</h3>
+<ul><li>5 de novembro de 2015, 34 milhões de m³ de rejeitos da barragem de Fundão tingem o Rio Doce de marrom;</li><li>650 km de curso d'água impactados;</li><li>Comunidades ribeirinhas por anos sem abastecimento seguro.</li></ul>
+<p>Em 2018 publiquei sobre esse caso no XVIII Simpósio Internacional da SELPER. O trabalho mostrou que mesmo com sensores de resolução "modesta" (30 m), é possível mapear a extensão da pluma de sedimentos e monitorar sua evolução ao longo dos anos.</p>
+<h3>Satélites: o olho que tudo vê (e mede)</h3>
+<p>O Landsat 8 revisita a mesma área a cada 16 dias. No infravermelho-próximo (Banda 5: 1,64 µm) a lama reflete mais luz do que a água limpa — contraste invisível a olho nu, mas óbvio em pixels.</p>
+<p>Metodologia em 5 passos:</p>
+<ol><li>Baixar cenas do Path 217 e Row 074 da USGS - Landsat Collection 2 Level-2 de data anterior (25 de setembro de 2015), posterior (12 de novembro de 2015) e futura (20 de janeiro de 2018) ao incidente;</li><li>Baixar Base Hidrográfica Ottocodificada multiescalas 2017 com área ≥ 5 km² e trechos de drenagem de domínio federal da ANA;</li><li>Gerar composição falsa cor R5G4B3 para realçar sedimentos;</li><li>Tratar ruído com detecção de bordas (operações de morfologia matemática: erosão e dilatação);</li><li>Identificar área de água limpa x área de água turva, ou seja, áreas de plumas.</li></ol>
+<p><em>As composições (R4G3B2 e R5G4B3) comparadas nas três datas — 25 de setembro de 2015, 12 de novembro de 2015 e 20 de janeiro de 2018 — mostram claramente a delimitação do curso do rio, entre trechos de água limpa e água turva, ao longo do tempo.</em></p>
+<h3>Para além do processamento...</h3>
+<h3>Capacidades Urbanas &amp; ODS: onde a lama encontra a cidade</h3>
+<p>A análise dos pixels fica ainda mais reveladora quando cruzamos os mapas sedimentares com indicadores municipais. Cada Capacidade Urbana (inspirado na literatura de Cidades para Pessoas e Desenvolvimento Sustentável, principalmente na ótica de Jane Jacobs e Amartya Sen) é ligada aos Objetivos do Desenvolvimento Sustentável (ODS) mais pertinentes e à sua "relação inquietante" observada através do caso Rio Doce — e, por extensão, em enchentes recentes em Recife (2022) e no Rio Grande do Sul (2024).</p>
+<p><strong>Alertas vermelho</strong></p>
+<ul><li>Resiliência climática &amp; ambiental, Participação &amp; voz cívica, e Inclusão social &amp; equidade espacial aparecem como o "círculo crítico": onde um elo falha, o desastre escala rápido.</li><li>Habitação digna &amp; segura e Saúde física &amp; mental sofrem efeito dominó direto: primeiro a lama interrompe água potável, depois adoece quem já morava sem saneamento adequado, dentre tantos outros cenários.</li><li>Emprego &amp; renda virou indicador-sentinela: basta olhar a queda do PIB pesqueiro local para prever êxodo e sobrecarga nos centros urbanos próximos.</li></ul>
+<h3>Da lama ao plano: próximos passos para gestores públicos</h3>
+<ol><li><strong>Diagnosticar vulnerabilidades:</strong> use sensoriamento remoto + cadastros socioeconômicos para mapear em nível de bairro quem enfrenta maior risco hídrico.</li><li><strong>Integrar participação social:</strong> crie canais de alerta comunitário (apps de mensagem, rádios locais) com retorno em menos de 24 horas.</li><li><strong>Investir em infraestrutura verde:</strong> recupere matas ciliares e zonas de amortecimento ao longo de rios urbanos.</li><li><strong>Garantir rotas seguras de mobilidade ativa:</strong> passarelas elevadas e ciclovias resilientes mantêm acesso a serviços quando pontes rodoviárias falham.</li><li><strong>Proteger meios de vida locais:</strong> linhas de microcrédito e capacitação para diversificar renda ribeirinha.</li><li><strong>Fortalecer governança integrada:</strong> planos de drenagem, habitação e saúde precisam dialogar em tempo real, não só na revisão do Planejamento Plurianual (PPA).</li></ol>
+<blockquote>Gestores, pesquisadores e comunidade: é hora de transformar lama em aprendizado coletivo. Quais dessas capacidades estão mais fragilizadas na sua cidade?</blockquote>
+<h3>Por que a cultura importa?</h3>
+<p>Ao citar Da lama aos caos não é só nostalgia: é lembrar que metáfora e ciência podem se complementar. O Manguebeat denunciou, na década de 1990, o abandono de áreas alagadiças e a invisibilidade de quem nelas vivia. Hoje, os satélites adicionam pixels a essa denúncia, mas a mensagem continua a mesma: cidades que ignoram suas margens se afogam no primeiro grande evento climático ou no desastre humano.</p>
+<blockquote>A lama fala em megapixels e convida cada um de nós a ouvir, planejar e agir.</blockquote>
+<h3>Referências</h3>
+<p>CEZAR, Matheus De La Fuente et al. Identificação de trechos dos rios Carmo, Piranga e Doce atingidos com sedimentos advindos do rompimento da barragem Fundão – MG. In: SIMPOSIO INTERNACIONAL DE LA SOCIEDAD LATINOAMERICANA DE PERCEPCIÓN REMOTA Y SISTEMAS DE INFORMACIÓN ESPACIAL – SELPER, 18., 2018, La Habana. Anais [...]. La Habana: SELPER, 2018.</p>
+<p>CHICO SCIENCE; NAÇÃO ZUMBI. Da lama ao caos. [Videoclipe]. Sony Music Entertainment (Brasil), 1994.</p>
+  </div>
+  <div class="carta-page-footer">
+    Carta 3 de 7 — Cartas técnicas. Publicada originalmente no Notion (Folhetim Geográfico) por Bruna Candeia.
+  </div>
+</div>
+
+</body>
+</html>

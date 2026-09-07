@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geocodificação de Endereços: a melhor geotecnologia de todos os tempos — Folhetim Geográfico</title>
+<meta name="description" content="Geocodificação de Endereços: a melhor geotecnologia de todos os tempos">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<nav class="carta-page-nav">
+  <a href="../index.html#cartas">← Folhetim Geográfico</a>
+  <a href="../index.html#contato">Contato</a>
+</nav>
+
+<div class="carta-page-wrap">
+  <span class="eyebrow">Pilar 1 — Cartas técnicas</span>
+  <h1>Geocodificação de Endereços: a melhor geotecnologia de todos os tempos</h1>
+  <div class="carta-page-body">
+<p>O desenvolvimento tecnológico ao longo dos anos melhorou a vida dos seres humanos em todas as áreas de saber. A busca por agilidade e praticidade é a grande chave para todo esse desenvolvimento, instigando o homem, diariamente, no processo de criação de ferramentas que facilitem seu trabalho cotidiano.</p>
+<p>As geotecnologias são exemplos desse desenvolvimento, e uma resposta para o quesito agilidade e praticidade: capazes de processar e analisar dados espaciais de maneira rápida e prática, além de permitir a disponibilização do conhecimento de forma dinâmica, precisa e em uma crescente gama de formatos. Por isso têm sido utilizadas em diversos setores como planejamento municipal, turismo, saúde, transporte, meio ambiente, educação etc.</p>
+<p>Tomemos a educação como exemplo, levando em consideração o atual contexto socioeconômico nacional: a educação pública necessita de análises diversificadas e estudos que detectem déficits e facilitem as tomadas de decisões visando melhorias. Entretanto, a maioria dos dados relacionados aos alunos matriculados nas instituições de ensino, atualmente, estão armazenados em forma de planilhas, o que dificulta essas possíveis análises. Logo, não seria possível a dada instituição determinar com facilidade, por exemplo, as principais localidades do advento de seus alunos; o quantitativo de alunos que vivem em zonas de risco social; informações sobre os alunos que não residem na região metropolitana, fundamentando assim a implantação de novos campi etc.</p>
+<p>A geocodificação de endereços (Geocoding) surge como um facilitador, uma vez que é capaz de calcular posições geográficas (latitude-longitude ou norte-leste) a partir de representações textuais de endereço — strings, através de buscadores de dados (Obe &amp; Hsu, 2011). Essa transformação acaba por permitir a análise dos dados, uma vez espacializados, através de uma nova perspectiva.</p>
+<blockquote>Mas o que é necessário para realizar uma geocodificação de endereços?</blockquote>
+<p>Primeiro precisamos adquirir os dados tabulares. Com os dados em mãos é realizado o tratamento, eliminando o que não é significante para o processamento/estudo, normalizando-os, e criando um arquivo .csv ou .txt. Após o tratamento, a geocodificação propriamente dita é realizada e os dados, agora geocodificados, podem ser espacializados em um Sistema de Informações Geográficas (SIG).</p>
+<p>Hoje, alguns softwares de SIG, como o ArcGIS e o QGIS, possuem módulos próprios para geocodificação, mas também é possível realizar esse processo com o módulo Geopy, da biblioteca Geocoders, utilizando Python e o buscador de dados Google Maps (API V3), por exemplo.</p>
+<pre><code>#coding=utf-8
+#BrunaCandeia
+#Github https://github.com/bcandeia
+
+from time import sleep
+
+endereco = open(&quot;enderecos.txt&quot;)
+for line in endereco:
+  sleep(2)
+  from geopy.geocoders import GoogleV3
+  geolocator = GoogleV3(api_key=&#x27;&#x27;) # Chave adquirida através da Google
+  location = geolocator.geocode(str(line), timeout=100)
+  if location:
+    lat=location.latitude
+    lon=location.longitude
+    coord_finais = open(&quot;coord_finais.txt&quot;, &quot;a&quot;)
+    coord_finais.write(&quot;Endereco: &quot; + line + &quot; &quot;)
+    coord_finais.write(&quot;Coordenadas: &quot; + str((location.latitude, location.longitude)) + &quot;\n&quot;)
+    coord_finais.close()
+    print((location.latitude, location.longitude))
+  else:
+    coord_finais = open(&quot;coord_finais.txt&quot;, &quot;a&quot;)
+    coord_finais.write(&quot;Endereco: &quot; + line + &quot; &quot;)
+    coord_finais.write(&quot;Coordenadas: Não encontradas&quot;)
+    coord_finais.close()
+    print(&quot;Coordenadas: Não encontradas&quot;)</code></pre>
+<p>O código acessa um arquivo de texto no formato .txt que contém os dados tratados, identifica a primeira coluna que diz respeito ao endereço (CEP, logradouro, número, complemento, bairro, cidade), gera um par de coordenadas de formato latitude e longitude referente ao endereço, e em seguida escreve em um novo .txt uma linha de configuração: "Endereço: CEP, logradouro, número, complemento, bairro, cidade — Coordenadas: latitude, longitude". Quando o endereço não é encontrado, o código escreve "Coordenadas: Não encontradas".</p>
+<p>Lembra as perguntas que eu disse não serem possíveis de responder com os dados armazenados apenas em tabelas, no início do texto? Agora elas podem ser respondidas!</p>
+<h3>Referência</h3>
+<p>Araújo, T. L; Candeia, B. A; Silva, N. O; Valdevino, D. S; Azevedo, J. J. M. Geocodificação de endereços e espacialização de dados através do módulo Geopy/Python e do Quantum GIS, aplicado ao sistema de alunos ingressantes no IFPB — Campus João Pessoa, nos anos de 2004, 2009 e 2014. 2017.</p>
+<p>Candeia, B. A. geocoding.py. Disponível em: https://github.com/bcandeia/geocoding.py. 2021.</p>
+<p>Google Developers. Geocoding API: Overview. 2021.</p>
+  </div>
+  <div class="carta-page-footer">
+    Carta 7 de 7 — Cartas técnicas. Publicada originalmente no Notion (Folhetim Geográfico) por Bruna Candeia.
+  </div>
+</div>
+
+</body>
+</html>
