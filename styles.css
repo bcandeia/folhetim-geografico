@@ -87,7 +87,7 @@
   .rail-nav a:first-child::before{
     content:none;
   }
-  main{max-width:var(--max); padding:0 32px;}
+  main{max-width:var(--max); margin:0 auto; padding:0 32px;}
   section{
     padding:96px 0;
   }
@@ -404,6 +404,7 @@
     }
     .mobile-topbar a{font-family:'Fraunces',serif; font-weight:600; text-decoration:none; color:var(--ink);}
     main{padding:0 20px;}
+    .pilar h3{min-height:auto;}
     section{padding:56px 0;}
     .hero, .split, .pilares, .autora, .contato-grid, .participacao{grid-template-columns:1fr;}
     .split > div:first-child{border-right:none; border-bottom:1px solid var(--line);}
