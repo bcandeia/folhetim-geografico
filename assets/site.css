@@ -1,0 +1,27 @@
+body{margin:0}
+a{color:#8E3A24}a:hover{color:#075C8C}
+.armorial{height:80px;background:#2C1C14 url(friso.png) center/560px 80px repeat-x}
+@font-face{font-family:'Talho';src:url(titulo.woff2) format('woff2');font-display:swap}
+h1,h2,h3,.talho{font-family:'Talho','Young Serif',serif !important;font-weight:400 !important}
+h1,h2{filter:url(#talho);-webkit-mask-image:url(falha.png);mask-image:url(falha.png)}
+.talho{display:inline-block}
+h1,h2,h3,.talho{letter-spacing:.01em}
+img{max-width:100%}
+html{scroll-behavior:smooth}
+dialog.causo{font-family:'Work Sans',sans-serif;font-size:17px;line-height:1.6;width:min(920px,calc(100% - 24px));max-width:none;max-height:calc(100vh - 48px);padding:0;border:0;background:#F8ECD9;color:#2C1C14;overflow-y:auto}
+dialog.causo::backdrop{background:rgba(44,28,20,.82)}
+dialog.causo img{display:block;width:100%;height:auto}
+body:has(dialog[open]){overflow:hidden}
+@media (max-width:640px){
+ nav,section>div,footer>div,#topo,#autora{padding-left:20px !important;padding-right:20px !important}
+ h1{font-size:40px !important} h2{font-size:32px !important} article h2{font-size:28px !important}
+ dialog.causo div{padding-left:20px !important;padding-right:20px !important}
+}
+
+.texto p{margin:0 0 18px}
+.texto h3{font-size:26px;margin:32px 0 16px}
+.texto blockquote{margin:28px 0;padding:4px 0 4px 20px;border-left:8px solid #7A7F33;font-size:19px}
+.texto hr{border:0;border-top:1px solid #2C1C14;margin:32px 0}
+.texto .carta-note{font-size:15px}
+.texto img{display:block;width:100%;height:auto}
+@media (max-width:640px){main{padding-left:20px !important;padding-right:20px !important}}

@@ -1,335 +1,128 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Folhetim Geográfico · Cartografia, cultura, arte e turismo no Nordeste</title>
-<meta name="description" content="Mapas ilustrados, mapas afetivos, atlas, oficinas e projetos para editais de cultura, arte e turismo, feitos com o rigor de quem trabalha com dado.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folhetim Geográfico · Bruna Candeia</title>
+<meta name="description" content="Cartografia, cultura, arte e turismo no Nordeste. Por Bruna Candeia.">
+<link rel="icon" href="assets/sol.png">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="talho" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="2" seed="4" result="ruido"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="ruido" scale="2.4" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></svg>
+<div style="background:#F8ECD9;color:#2C1C14;font-family:'Work Sans',sans-serif;font-size:17px;line-height:1.6">
 
-<div class="mobile-topbar">
-  <a href="#topo">Folhetim Geográfico</a>
-  <a href="#contato">Contato →</a>
-</div>
-
-<div class="shell">
-  <nav class="rail" id="topo">
-    <div class="rail-nav">
-      <a href="#atuacao">Atuação</a>
-      <a href="#participacoes">Participações</a>
-      <a href="#cartas">Cartas</a>
-      <a href="#autora">Autora</a>
-      <a href="#contato">Contato</a>
+<header style="background:#F1D9B4;color:#2C1C14">
+  <nav style="max-width:1160px;margin:0 auto;padding:16px 32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+    <a href="#topo" style="font-family:'Young Serif',serif;font-size:28px;color:#2C1C14;text-decoration:none"><span class="talho">Folhetim Geográfico</span><span style="display:block;font-family:'Work Sans',sans-serif;font-size:14px;margin-top:2px">Cartografia, cultura, arte e turismo no Nordeste</span></a>
+    <div style="display:flex;flex-wrap:wrap;gap:4px 24px;font-size:15px">
+      <a href="#contato" style="color:#2C1C14;text-decoration:none;padding:10px 0">Contato</a>
+      
+      <a href="causos.html" style="color:#2C1C14;text-decoration:none;padding:10px 0">Causos Territoriais</a>
+      <a href="escritos.html" style="color:#2C1C14;text-decoration:none;padding:10px 0">Escritos</a>
+      <a href="encontros.html" style="color:#2C1C14;text-decoration:none;padding:10px 0">Encontros</a>
+      <a href="autora.html" style="color:#2C1C14;text-decoration:none;padding:10px 0">Autora</a>
     </div>
-    <a href="#topo" class="rail-mark">FOLHETIM GEOGRÁFICO</a>
   </nav>
-
-  <main>
-
-    <!-- HERO -->
-    <section class="hero">
-      <div>
-        <div class="hero-brand">
-          <span class="hero-brand-name">Folhetim Geográfico</span>
-          <span class="hero-brand-byline">— por Bruna Candeia · 8°17'S 35°02'W</span>
-        </div>
-        <h1>O mesmo território, em duas linguagens: a do dado e a da história.</h1>
-        <p>Todo lugar tem mais de uma maneira de ser contado. Aqui eu conto pelas duas: a do dado, que mede, confere e não deixa o mapa mentir, e a da história, que lembra o que a medida não alcança. Mapas, cartas e experiências sobre cultura, arte e turismo no Nordeste.</p>
+  <div id="topo" style="max-width:1160px;margin:0 auto;padding:40px 32px 64px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+    <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:24px">
+      <h1 style="margin:0;font-family:'Young Serif',serif;font-weight:400;font-size:58px;line-height:1.18">O mesmo território, em duas linguagens: a do dado e a da história.</h1>
+      <p style="margin:0;max-width:52ch;font-size:18px">Todo lugar tem mais de uma maneira de ser contado. Aqui eu conto pelas duas: a do dado, que mede, confere e não deixa o mapa mentir, e a da história, que lembra o que a medida não alcança.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a href="causos.html" style="background:#8E3A24;color:#FFFFFF;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:2px">Ver os causos</a>
+        <a href="#contato" style="border:2px solid #2C1C14;color:#2C1C14;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:2px">Conversar sobre um projeto</a>
       </div>
-      <div>
-        <svg viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração de curvas de nível com rosa dos ventos">
-          <g fill="none" stroke="#5C6B3F" stroke-width="1.4" opacity="0.75">
-            <path d="M60,230 C90,160 170,120 230,140 C300,165 320,230 280,280 C240,330 150,335 100,300 C60,272 40,270 60,230 Z"/>
-            <path d="M85,225 C108,175 172,145 222,160 C278,178 292,228 262,268 C232,308 160,312 122,286 C92,264 75,256 85,225 Z"/>
-            <path d="M108,220 C126,188 175,168 214,180 C256,194 266,230 244,258 C222,286 168,290 138,270 C114,254 100,246 108,220 Z"/>
-          </g>
-          <g fill="none" stroke="#3A6B72" stroke-width="1.4" opacity="0.8">
-            <path d="M132,214 C146,192 180,180 206,190 C234,200 240,224 224,244 C208,264 172,266 152,252 C136,240 126,232 132,214 Z"/>
-          </g>
-          <circle cx="178" cy="222" r="4" fill="#A6531E"/>
-          <g stroke="#1E3936" stroke-width="1" opacity="0.9">
-            <line x1="330" y1="70" x2="330" y2="150"/>
-            <line x1="330" y1="70" x2="322" y2="90"/>
-            <line x1="330" y1="70" x2="338" y2="90"/>
-            <line x1="290" y1="110" x2="370" y2="110"/>
-          </g>
-          <text x="330" y="60" text-anchor="middle" font-family="Archivo" font-size="12" fill="#1E3936">N</text>
-          <g stroke="#CBBFA0" stroke-width="1">
-            <line x1="40" y1="360" x2="140" y2="360"/>
-            <line x1="40" y1="356" x2="40" y2="364"/>
-            <line x1="90" y1="356" x2="90" y2="364"/>
-            <line x1="140" y1="356" x2="140" y2="364"/>
-          </g>
-          <text x="40" y="378" font-family="Archivo" font-size="11" fill="#3C534F">0</text>
-          <text x="132" y="378" font-family="Archivo" font-size="11" fill="#3C534F">2 km</text>
-        </svg>
+      
+    </div>
+    <figure style="flex:1 1 500px;min-width:0;max-width:660px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:12px">
+      <div style="position:relative;width:100%;aspect-ratio:1/1;isolation:isolate">
+<svg aria-hidden="true" viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible"><path transform="rotate(-18 50 50)" d="M 1 50 A 49 21 0 0 1 99 50" fill="none" stroke="#2C1C14" stroke-opacity="0.35" stroke-width="0.3" stroke-dasharray="1 1.2"></path></svg>
+<svg aria-hidden="true" viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible"><path transform="rotate(24 50 50)" d="M 4 50 A 46 16 0 0 1 96 50" fill="none" stroke="#2C1C14" stroke-opacity="0.35" stroke-width="0.3" stroke-dasharray="1 1.2"></path></svg>
+<img src="assets/globo.webp" alt="Globo terrestre centrado no Nordeste do Brasil, com os nove estados em destaque" style="position:absolute;left:7%;top:7%;width:86%;height:86%;z-index:2">
+<svg aria-hidden="true" viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible"><path transform="rotate(-18 50 50)" d="M 1 50 A 49 21 0 0 0 99 50" fill="none" stroke="#2C1C14" stroke-opacity="0.35" stroke-width="0.3" stroke-dasharray="1 1.2"></path></svg>
+<svg aria-hidden="true" viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible"><path transform="rotate(24 50 50)" d="M 4 50 A 46 16 0 0 0 96 50" fill="none" stroke="#2C1C14" stroke-opacity="0.35" stroke-width="0.3" stroke-dasharray="1 1.2"></path></svg>
+<img id="sol" src="assets/sol.png" alt="Sol em órbita" style="position:absolute;left:5%;top:68%;width:18%;z-index:3;transform:translate(-50%,-50%)">
+<img id="lua" src="assets/lua.png" alt="Lua em órbita" style="position:absolute;left:87%;top:72%;width:9%;z-index:3;transform:translate(-50%,-50%)">
       </div>
-    </section>
-
-    <!-- ATUAÇÃO -->
-    <section id="atuacao">
-      <span class="eyebrow">Atuação</span>
-      <h2 style="font-size:30px;">O mesmo território, em duas linguagens</h2>
-      <p style="color:var(--ink-soft); max-width:60ch; margin-top:14px;">Todo projeto começa da mesma forma: com dado territorial levantado e tratado com rigor técnico. A diferença está no destino — orientar uma decisão de gestão, ou virar algo que uma comunidade reconhece e guarda.</p>
-      <div class="split">
-        <div class="pilar">
-          <span class="tag mono">LINGUAGEM DO DADO</span>
-          <h3>Linguagem do dado: o rigor por trás do mapa</h3>
-          <ul>
-            <li>Base cartográfica e pesquisa de território para projetos culturais e turísticos</li>
-            <li>Mapeamento de patrimônio, equipamentos culturais e roteiros</li>
-            <li>Atlas e coleções de mapas, com fonte, método e escala</li>
-            <li>Projetos para editais de cultura, arte e turismo</li>
-          </ul>
-        </div>
-        <div class="pilar narrativa">
-          <span class="tag mono">LINGUAGEM DA HISTÓRIA</span>
-          <h3>Linguagem da história: o mapa que se lê</h3>
-          <ul>
-            <li>Mapa ilustrado institucional e de turismo</li>
-            <li>Mapa afetivo e oficinas de memória e lugar</li>
-            <li>Turismo literário (rotas e mapas para obras e autores)</li>
-            <li>Palestras de cultura e território</li>
-          </ul>
-        </div>
+    </figure>
+  </div>
+</header>
+<div class="armorial" aria-hidden="true"></div>
+<section id="atuacao" style="background:#8E3A24;color:#F8ECD9">
+  <div style="max-width:1160px;margin:0 auto;padding:72px 32px;display:flex;flex-direction:column;gap:32px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <h2 style="margin:0;font-family:'Young Serif',serif;font-weight:400;font-size:50px;line-height:1.2">O que eu faço</h2>
+      <p style="margin:0;max-width:66ch">Todo projeto começa da mesma forma: com dado territorial levantado e tratado com rigor técnico. A diferença está no destino: orientar uma decisão de gestão, ou virar algo que uma comunidade reconhece e guarda.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:24px">
+      <div style="flex:1 1 380px;background:#F8ECD9;color:#2C1C14;padding:32px;border-top:12px solid #7A7F33">
+        <h3 style="margin:0 0 16px;font-family:'Young Serif',serif;font-weight:400;font-size:29px;line-height:1.3">Linguagem do dado: o rigor por trás do mapa</h3>
+        <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+          <li>Base cartográfica e pesquisa de território para projetos culturais e turísticos</li>
+          <li>Mapeamento de patrimônio, equipamentos culturais e roteiros</li>
+          <li>Atlas e coleções de mapas, com fonte, método e escala</li>
+          <li>Projetos para editais de cultura, arte e turismo</li>
+        </ul>
       </div>
-    </section>
-
-    <!-- PALESTRAS & PARTICIPAÇÕES -->
-    <section id="participacoes">
-      <span class="eyebrow">Palestras & Participações</span>
-      <h2 style="font-size:30px; max-width:26ch;">Palestras e encontros</h2>
-      <p style="color:var(--ink-soft); max-width:60ch; margin-top:14px;">Gente que já me chamou para conversar.</p>
-      <div class="participacoes-list">
-        <div class="participacao">
-          <span class="inst">Geopublica 2023 <span class="org">| Governo do Estado da Bahia</span></span>
-          <a class="go" href="https://www.youtube.com/watch?v=TDWaog8-Xx8" target="_blank" rel="noopener">Saiba mais →</a>
-        </div>
-        <div class="participacao">
-          <span class="inst">Reunião Ordinária do SIURB <span class="org">| Instituto Pereira Passos</span></span>
-          <a class="go" href="https://www.linkedin.com/posts/bcandeia_iii-semin%C3%A1rio-siurbipp-activity-7092108379887669248-EPgq" target="_blank" rel="noopener">Saiba mais →</a>
-        </div>
-        <div class="participacao">
-          <span class="inst">REC'n'Play 2024 <span class="org">| Painel COP e o Enfrentamento de Crises na Gestão Pública — Prefeitura da Cidade do Recife</span></span>
-          <a class="go" href="https://www.linkedin.com/posts/bcandeia_partiu-recnplay-imagemgeosistemas-activity-7262241798264131585-uio6" target="_blank" rel="noopener">Saiba mais →</a>
-        </div>
-        <div class="participacao">
-          <span class="inst">Encontro do GEOFISA <span class="org">| Universidade Federal da Paraíba</span></span>
-          <a class="go" href="https://www.instagram.com/p/Cljq-CYJ-y5/" target="_blank" rel="noopener">Saiba mais →</a>
-        </div>
-        <div class="participacao">
-          <span class="inst">GeoCapacita 2022 <span class="org">| Universidade Federal de Alagoas</span></span>
-          <a class="go" href="https://www.instagram.com/p/CeRNw8IuxaX/" target="_blank" rel="noopener">Saiba mais →</a>
-        </div>
-        <div class="participacao">
-          <span class="inst">Tecnologia em Foco <span class="org">| UNICAMP</span></span>
-          <a class="go" href="https://www.linkedin.com/feed/update/urn:li:activity:7113258574448898048/" target="_blank" rel="noopener">Saiba mais →</a>
-        </div>
-        <div class="participacao">
-          <span class="inst">GIS Summit Bahia 2026 <span class="org">| Governo do Estado da Bahia</span></span>
-          <a class="go" href="http://www.ba.gov.br/sei/noticias/2026-05/4698/gis-summit-bahia-2026-edicao-do-geoday-reforca-integracao-entre-orgaos" target="_blank" rel="noopener">Saiba mais →</a>
-        </div>
+      <div style="flex:1 1 380px;background:#F8ECD9;color:#2C1C14;padding:32px;border-top:12px solid #D9A45B">
+        <h3 style="margin:0 0 16px;font-family:'Young Serif',serif;font-weight:400;font-size:29px;line-height:1.3">Linguagem da história: o mapa que se lê</h3>
+        <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+          <li>Mapa ilustrado institucional e de turismo</li>
+          <li>Mapa afetivo e oficinas de memória e lugar</li>
+          <li>Turismo literário (rotas e mapas para obras e autores)</li>
+          <li>Participação em encontros</li>
+        </ul>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <!-- CARTAS / CASES -->
-    <section id="cartas">
-      <span class="eyebrow">Cartas publicadas</span>
-      <h2 style="font-size:30px; max-width:26ch;">Índice de trabalhos autorais</h2>
-      <p style="color:var(--ink-soft); max-width:60ch; margin-top:14px;">Três arquivos de cartas: as ilustradas; as técnicas; e as autorais, ensaios de cartografia narrativa.</p>
+<section id="autora" style="max-width:1160px;margin:0 auto;padding:72px 32px;display:flex;flex-wrap:wrap;gap:48px">
+  <div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:16px">
+    <h2 style="margin:0;font-family:'Young Serif',serif;font-weight:400;font-size:50px;line-height:1.2">Quem assina as cartas</h2>
+    <p style="margin:0;font-size:19px">Sou geotecnóloga. Passei anos estruturando dado geográfico, e foi o rigor desse ofício que me deu coragem para fazer o contrário: mapa que uma comunidade reconhece como sendo da sua própria história.</p>
+    <p style="margin:0">O <strong>Folhetim Geográfico</strong> é onde essa produção autoral ganha forma: cartas territoriais que documentam, arquivam e traduzem em imagem aquilo que os dados sozinhos não contam.</p>
+    <a href="autora.html" style="font-family:'Young Serif',serif;font-size:22px;padding:8px 0">Ler o prólogo: “Duas, pelo menos”</a>
+    <div style="border-left:8px solid #7A7F33;padding-left:20px;font-size:15px;margin-top:8px"><strong style="display:block">Formação</strong>Tecnóloga em Geoprocessamento · Mestre em Ciências Geodésicas e Tecnologias da Geoinformação · MBA em Gestão de Projetos</div>
+  </div>
+  <figure style="flex:1 1 300px;min-width:0;max-width:440px;margin:0 auto">
+    <img src="assets/casa.jpg" alt="Casa de barro com telhado de telhas, porta e janela de madeira e mandacarus no jardim, sob céu azul" style="display:block;width:100%;box-sizing:border-box;border:6px solid #2C1C14;padding:8px;background:#F6E8CB">
+  </figure>
+</section>
 
-      <div class="cartas-sub">
-        <div class="cartas-sub-head">
-          <h3>Cartas ilustradas</h3>
-        </div>
-      <div class="cartas-list">
-        <div class="carta carta-multi">
-          <span class="carta-code mono">01</span>
-          <span>
-            <span class="carta-title">Ilha de Deus — história de resistência e transformação</span>
-            <span class="carta-desc">Cartografia de memória de uma comunidade de mangue urbano no Recife.</span>
-          </span>
-          <span class="carta-go-group">
-            <a href="https://www.behance.net/gallery/180191883/ILHA-DE-DEUS-historia-de-resistencia-e-transformacao" target="_blank" rel="noopener">Ver no Behance →</a>
-            <a href="https://diagonal.social/livro-ilha-de-deus-uma-historia-de-resistencia-e-transformacao/#formularioLivro" target="_blank" rel="noopener">Baixar livro ↗</a>
-          </span>
-        </div>
-        <div class="carta">
-          <span class="carta-code mono">02</span>
-          <span>
-            <span class="carta-title">Navegando nas Pequenas Cidades</span>
-            <span class="carta-desc">Indicadores de sustentabilidade urbana em municípios de pequeno porte.</span>
-          </span>
-          <a class="carta-go" href="https://www.behance.net/gallery/180738313/NAVEGANDO-NAS-PEQUENAS-CIDADES" target="_blank" rel="noopener">Ver no Behance →</a>
-        </div>
-        <div class="carta">
-          <span class="carta-code mono">03</span>
-          <span>
-            <span class="carta-title">Navegando no Mundo das Abelhas</span>
-            <span class="carta-desc">Cartografia de campo sobre abelhas nativas na Caatinga potiguar.</span>
-          </span>
-          <a class="carta-go" href="https://www.behance.net/gallery/180736233/NAVEGANDO-NO-MUNDO-DAS-ABELHAS" target="_blank" rel="noopener">Ver no Behance →</a>
-        </div>
-        <div class="carta">
-          <span class="carta-code mono">04</span>
-          <span>
-            <span class="carta-title">Nos Confins do Império</span>
-            <span class="carta-desc">Cartografia histórica das fronteiras da Amazônia Ocidental no século XIX.</span>
-          </span>
-          <a class="carta-go" href="https://www.behance.net/gallery/180707653/NOS-CONFINS-DO-IMPERIO" target="_blank" rel="noopener">Ver no Behance →</a>
-        </div>
-        <div class="carta">
-          <span class="carta-code mono">05</span>
-          <span>
-            <span class="carta-title">A Noite Contra-Ataca: o confronto com o invisível</span>
-            <span class="carta-desc">Sensoriamento remoto noturno aplicado à leitura de crises urbanas.</span>
-          </span>
-          <a class="carta-go" href="https://www.behance.net/gallery/210058713/A-NOITE-CONTRA-ATACA-o-confronto-com-o-invisivel" target="_blank" rel="noopener">Ver no Behance →</a>
-        </div>
-        <div class="carta">
-          <span class="carta-code mono">06</span>
-          <span>
-            <span class="carta-title">E o Transporte para Todos?</span>
-            <span class="carta-desc">Mobilidade urbana e acesso territorial sob a ótica da equidade.</span>
-          </span>
-          <a class="carta-go" href="https://www.behance.net/gallery/212866347/E-O-TRANSPORTE-PARA-TODOS" target="_blank" rel="noopener">Ver no Behance →</a>
-        </div>
-      </div>
-      </div>
-
-      <div class="cartas-sub">
-        <div class="cartas-sub-head">
-          <h3>Cartas técnicas</h3>
-        </div>
-        <div class="cartas-list">
-          <div class="carta">
-            <span class="carta-code mono">01</span>
-            <span><span class="carta-title">Quem diria que o clima do Cabo de Santo Agostinho revelaria vazios da agenda climática brasileira</span></span>
-            <a class="carta-go" href="cartas-tecnicas/01.html" target="_blank" rel="noopener">Ler →</a>
-        </div>
-          <div class="carta">
-            <span class="carta-code mono">02</span>
-            <span><span class="carta-title">Como os dados do Cabo de Santo Agostinho podem orientar a gestão pública no Brasil</span></span>
-            <a class="carta-go" href="cartas-tecnicas/02.html" target="_blank" rel="noopener">Ler →</a>
-        </div>
-          <div class="carta">
-            <span class="carta-code mono">03</span>
-            <span><span class="carta-title">Da Lama ao Caos (Urbano): como transformar lama em dados e dados em políticas públicas</span></span>
-            <a class="carta-go" href="cartas-tecnicas/03.html" target="_blank" rel="noopener">Ler →</a>
-        </div>
-          <div class="carta">
-            <span class="carta-code mono">04</span>
-            <span><span class="carta-title">Se quisermos agir antes que a água suba, precisamos saber por onde ela corre</span></span>
-            <a class="carta-go" href="cartas-tecnicas/04.html" target="_blank" rel="noopener">Ler →</a>
-        </div>
-          <div class="carta">
-            <span class="carta-code mono">05</span>
-            <span><span class="carta-title">Em terra de Crise Climática quem tem Conforto Térmico é rei!</span></span>
-            <a class="carta-go" href="cartas-tecnicas/05.html" target="_blank" rel="noopener">Ler →</a>
-        </div>
-          <div class="carta">
-            <span class="carta-code mono">06</span>
-            <span><span class="carta-title">Avaliação de acesso ao transporte público</span></span>
-            <a class="carta-go" href="cartas-tecnicas/06.html" target="_blank" rel="noopener">Ler →</a>
-        </div>
-          <div class="carta">
-            <span class="carta-code mono">07</span>
-            <span><span class="carta-title">Geocodificação de Endereços: a melhor geotecnologia de todos os tempos</span></span>
-            <a class="carta-go" href="cartas-tecnicas/07.html" target="_blank" rel="noopener">Ler →</a>
-        </div>
-        </div>
-      </div>
-
-      <div class="cartas-sub">
-        <div class="cartas-sub-head">
-          <h3>Cartas autorais</h3>
-        </div>
-        <div class="cartas-list">
-          <div class="carta">
-            <span class="carta-code mono">01</span>
-            <span><span class="carta-title">A noite é uma criança!</span></span>
-            <a class="carta-go" href="cartas-autorais/01.html" target="_blank" rel="noopener">Ler →</a>
-        </div>
-          <div class="carta">
-            <span class="carta-code mono">02</span>
-            <span><span class="carta-title">E se a cidade não couber no gráfico?</span></span>
-            <a class="carta-go" href="cartas-autorais/02.html" target="_blank" rel="noopener">Ler →</a>
-        </div>
-          <div class="carta">
-            <span class="carta-code mono">03</span>
-            <span><span class="carta-title">Independência ou morte! Mas, será?</span></span>
-            <a class="carta-go" href="cartas-autorais/03.html" target="_blank" rel="noopener">Ler →</a>
-        </div>
-          <div class="carta">
-            <span class="carta-code mono">04</span>
-            <span><span class="carta-title">Enigmas Urbanos: não entre em pânico!</span></span>
-            <a class="carta-go" href="cartas-autorais/04.html" target="_blank" rel="noopener">Ler →</a>
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- AUTORA -->
-    <section id="autora">
-      <span class="eyebrow">Autora</span>
-      <h2 style="font-size:30px; max-width:26ch;">Quem assina as cartas</h2>
-      <div class="autora">
-        <div class="autora-facts">
-          <div>
-            <div class="k">PRÓLOGO</div>
-            <div class="v"><a href="prologo.html">Bruna Candeia →</a></div>
-          </div>
-          <div>
-            <div class="k">FORMAÇÃO</div>
-            <div class="v">Tecnóloga em Geoprocessamento · Mestre em Ciências Geodésicas e Tecnologias da Geoinformação · MBA em Gestão de Projetos</div>
-          </div>
-          <div>
-            <div class="k">SISTEMAS</div>
-            <div class="v"><a href="https://github.com/bcandeia" target="_blank" rel="noopener">Ferramentas que criei para o Folhetim, abertas no GitHub →</a></div>
-          </div>
-        </div>
-        <div>
-          <p>Sou geotecnóloga. Passei anos estruturando dado geográfico, e foi o rigor desse ofício que me deu coragem para fazer o contrário: mapa que uma comunidade reconhece como sendo da sua própria história.</p>
-          <p>O <strong>Folhetim Geográfico</strong> é onde essa produção autoral ganha forma — cartas territoriais que documentam, arquivam e traduzem em imagem aquilo que os dados sozinhos não contam.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTATO -->
-    <section id="contato">
-      <span class="eyebrow">Contato</span>
-      <h2 style="font-size:30px; max-width:26ch;">Vamos mapear a sua história</h2>
-      <div class="contato-grid">
-        <div>
-          <p style="color:var(--ink-soft); max-width:50ch;">Conta o lugar, a ideia ou o edital. Eu escuto, penso junto e volto com um caminho possível.</p>
-        </div>
-        <div>
-          <ul class="contato-links">
-            <li><a href="mailto:bruna.acandeia@gmail.com">E-mail <span class="sub">bruna.acandeia@gmail.com</span></a></li>
-            <li><a href="https://wa.me/5581984692293" target="_blank" rel="noopener">WhatsApp <span class="sub">↗</span></a></li>
-            <li><a href="https://www.behance.net/bcandeia" target="_blank" rel="noopener">Behance <span class="sub">↗</span></a></li>
-            <li><a href="http://lattes.cnpq.br/6523650549000597" target="_blank" rel="noopener">Lattes <span class="sub">↗</span></a></li>
-            <li><a href="https://www.linkedin.com/in/bcandeia/" target="_blank" rel="noopener">LinkedIn <span class="sub">↗</span></a></li>
-            <li><a href="https://github.com/bcandeia" target="_blank" rel="noopener">GitHub <span class="sub">↗</span></a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <span>Folhetim Geográfico, por <a href="https://www.linkedin.com/in/bcandeia/" target="_blank" rel="noopener">Bruna Candeia</a></span>
-      <!-- Umbu: espaço reservado; ativar quando o endereço existir -->
-      <span class="mono">Cabo de Santo Agostinho, PE · 8°17'S 35°02'W</span>
-    </footer>
-
-  </main>
+<div class="armorial" aria-hidden="true"></div>
+<footer id="contato" style="background:#F1D9B4;color:#2C1C14">
+  <div style="max-width:1160px;margin:0 auto;padding:72px 32px 40px;display:flex;flex-direction:column;gap:28px">
+    <h2 style="margin:0;font-family:'Young Serif',serif;font-weight:400;font-size:58px;line-height:1.15">Vamos mapear a sua história</h2>
+    <p style="margin:0;max-width:52ch;font-size:18px">Conta o lugar, a ideia ou o edital. Eu escuto, penso junto e volto com um caminho possível.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <a href="mailto:bruna.acandeia@gmail.com" style="background:#8E3A24;color:#FFFFFF;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:2px">E-mail</a>
+      <a href="https://wa.me/5581984692293" target="_blank" rel="noopener" style="background:#8E3A24;color:#FFFFFF;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:2px">WhatsApp</a>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 28px">
+      <a href="https://www.behance.net/bcandeia" target="_blank" rel="noopener" style="color:#2C1C14;padding:10px 0">Behance</a>
+      <a href="https://github.com/bcandeia" target="_blank" rel="noopener" style="color:#2C1C14;padding:10px 0">GitHub</a>
+      <a href="http://lattes.cnpq.br/6523650549000597" target="_blank" rel="noopener" style="color:#2C1C14;padding:10px 0">Lattes</a>
+      <a href="https://www.linkedin.com/in/bcandeia/" target="_blank" rel="noopener" style="color:#2C1C14;padding:10px 0">LinkedIn</a>
+    </div>
+    <div style="border-top:1px solid #2C1C14;padding-top:20px;font-size:14px">Folhetim Geográfico, por Bruna Candeia · 8°17'S 35°02'W</div>
+  </div>
+</footer>
 </div>
-
+<script>
+/* links antigos para #cartas levam agora à página Escritos */
+if(location.hash==='#cartas')location.replace('escritos.html');
+(function(){
+  var sol=document.getElementById('sol'),lua=document.getElementById('lua'),t=0,antes=null;
+  var calma=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function coloca(el,ang,rx,ry,rot){var r=rot*Math.PI/180,x=rx*Math.cos(ang),y=ry*Math.sin(ang),z=Math.sin(ang);
+    el.style.left=(50+x*Math.cos(r)-y*Math.sin(r))+'%';el.style.top=(50+x*Math.sin(r)+y*Math.cos(r))+'%';
+    el.style.zIndex=z>=0?4:1;el.style.transform='translate(-50%,-50%) scale('+(1+0.18*z)+')';}
+  function desenha(){coloca(sol,2.6+t*2*Math.PI/45,49,21,-18);coloca(lua,0.6+t*2*Math.PI/18,46,16,24);}
+  function passo(agora){if(antes!==null&&!calma.matches){t+=Math.min(agora-antes,100)/1000;desenha();}antes=agora;requestAnimationFrame(passo);}
+  desenha();requestAnimationFrame(passo);
+})();
+</script>
 </body>
 </html>

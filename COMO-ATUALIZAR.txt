@@ -1,0 +1,26 @@
+COMO SUBSTITUIR O SITE NO GITHUB PAGES
+
+1. Descompacte o arquivo .zip no computador.
+2. Abra https://github.com/bcandeia/folhetim-geografico
+3. Clique em "Add file" > "Upload files".
+4. Abra a pasta descompactada, selecione TUDO o que está dentro dela
+   (arquivos e as pastas "assets", "imagens" e "cartas-autorais") e arraste
+   para a página. Arraste o conteúdo, não a pasta de fora.
+5. Escreva uma mensagem, por exemplo "Novo visual do site", e confirme em
+   "Commit changes".
+6. Espere alguns minutos e abra o site. Se aparecer o visual antigo,
+   recarregue com Ctrl+F5 (no Mac, Cmd+Shift+R).
+
+NÃO APAGUE o que já está no repositório. O envio troca só os arquivos de mesmo
+nome. As cartas 01 e 02 e a pasta cartas-tecnicas não aparecem mais no menu,
+mas continuam no ar, no visual antigo, e usam o arquivo styles.css.
+
+Para voltar atrás: o GitHub guarda a versão anterior no histórico ("Commits").
+
+COMO COLOCAR UM CAUSO
+1. Abra o arquivo causos.html e procure "CAUSO 1", "CAUSO 2" etc.
+2. Troque o parágrafo abaixo de "SEU TEXTO" pelo seu causo.
+3. Salve as imagens em imagens/causos/ (de preferência .jpg com até
+   1600 px de largura).
+4. Na linha abaixo de "SUAS IMAGENS", apague as marcas <!-- e --> e a frase
+   de instrução, deixando só a linha <img ...>. Repita para cada imagem.
