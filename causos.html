@@ -8,6 +8,25 @@
 <link rel="icon" href="assets/sol.png">
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<style>
+.paginas-meio{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.pagina{display:block;min-width:0;margin:0;padding:0;border:0;background:none;-webkit-appearance:none;appearance:none;cursor:zoom-in}
+.pagina img,#ampliar img{display:block;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+.pagina img{width:100%;height:auto}
+.mapas-jp{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.mapas-jp .pagina:last-child{grid-column:1/-1}
+@media (max-width:640px){.mapas-jp{grid-template-columns:repeat(2,1fr)}}
+.mapas-cf{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:center}
+.mapas-cf .pagina:nth-child(-n+2){grid-column:span 6}
+.mapas-cf .pagina:nth-child(n+3):nth-child(-n+6){grid-column:span 3}
+.mapas-cf .pagina:nth-child(n+7):nth-child(-n+9){grid-column:span 4}
+.mapas-cf .pagina:nth-child(10){grid-column:1/-1}
+#ampliar{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;outline:0;background:rgba(0,0,0,.92);overflow:hidden}
+#ampliar img{width:100%;height:100%;object-fit:contain;cursor:zoom-out}
+#ampliar button{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(44,28,20,.75);color:#FFFFFF;font:28px/1 'Work Sans',sans-serif;cursor:pointer}
+#ampliar .ant{left:8px}
+#ampliar .prox{right:8px}
+</style>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="talho" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="2" seed="4" result="ruido"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="ruido" scale="2.4" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></svg>
@@ -31,15 +50,17 @@
   <div style="max-width:1160px;margin:0 auto;padding:72px 32px;display:flex;flex-direction:column;gap:32px">
     <div style="display:flex;flex-direction:column;gap:8px">
       <h1 style="margin:0;font-family:'Young Serif',serif;font-weight:400;font-size:50px;line-height:1.2">Causos Territoriais</h1>
-      <p style="margin:0;max-width:62ch;font-size:19px">Mapas e ilustrações que criei, contados do meu jeito. Em cada causo, a referência do trabalho de onde o mapa saiu.</p>
+      <p style="margin:0;max-width:62ch;font-size:19px">Causo é história vivida ou ouvida. Pode ser real, inventada ou até uma mistura em que não se sabe onde a verdade termina e a mentira começa. Engraçada, assombrada ou triste, não importa. O importante é que quem conta um conto aumenta um ponto.</p>
+      <p style="margin:0;max-width:62ch;font-size:19px">Como eu já disse, muita história mora só em quem a conta. Se ninguém dá importância, um dia essa pessoa se vai e a história se perde junto. Por isso eu sigo a regra à risca e aumento um ponto só meu em todo causo que chega até mim. E não tô falando de ponto fácil de desfazer, não: amarro direitinho o ponto em mapas, para não só mostrar, mas provar onde tudo se passou.</p>
+      <p style="margin:0;max-width:62ch;font-size:19px">Puxe a cadeira, porque tem ilha que virou de Deus, cidade que silenciou, província no xadrez do Império e abelha que escolhe a melhor direção para, literalmente, abrir a porta de casa. No fim de cada um, eu digo de onde danado eu tirei o causo, porque o ponto eu realmente aumento, mas fonte não se inventa.</p>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:24px">
       <article data-abre="ilha-de-deus" style="display:flex;flex-direction:column;background:#F8ECD9;color:#2C1C14;cursor:pointer">
         <div style="background:#8E3A24;color:#FFFFFF;padding:32px;min-height:190px;box-sizing:border-box;display:flex;align-items:flex-end;flex:none">
-          <h2 style="margin:0;font-family:'Young Serif',serif;font-weight:400;font-size:34px;line-height:1.2">Ilha de Deus: história de resistência e transformação</h2>
+          <h2 style="margin:0;font-family:'Young Serif',serif;font-weight:400;font-size:34px;line-height:1.2">Ilha de Deus: uma história de resistência e transformação</h2>
         </div>
         <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:24px 32px 28px">
-          <div style="border-left:8px solid #7A7F33;padding-left:16px;font-size:15px"><strong style="display:block">Referência</strong>Figuras para o livro <cite>Ilha de Deus: história de resistência e transformação</cite>, de C. Q. Jucá e V. Dourado.</div>
+          <p style="margin:0;font-size:17px">Era uma vez uma Ilha sem Deus... Mas por causa do esforço incansável de sua comunidade ela, hoje, é uma Ilha de Deus!</p>
           <button type="button" aria-haspopup="dialog" style="align-self:flex-start;background:#8E3A24;color:#FFFFFF;border:0;border-radius:2px;font:600 15px 'Work Sans',sans-serif;padding:12px 22px;cursor:pointer">Ler o causo</button>
         </div>
       </article>
@@ -48,7 +69,7 @@
           <h2 style="margin:0;font-family:'Young Serif',serif;font-weight:400;font-size:34px;line-height:1.2">A Noite Contra-Ataca: o confronto com o invisível</h2>
         </div>
         <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:24px 32px 28px">
-          <div style="border-left:8px solid #7A7F33;padding-left:16px;font-size:15px"><strong style="display:block">Referência</strong>Mapas técnicos da minha dissertação de mestrado sobre a covid-19 em Pernambuco.</div>
+          <p style="margin:0;font-size:17px">Recife. 2020. Silêncio.</p>
           <button type="button" aria-haspopup="dialog" style="align-self:flex-start;background:#8E3A24;color:#FFFFFF;border:0;border-radius:2px;font:600 15px 'Work Sans',sans-serif;padding:12px 22px;cursor:pointer">Ler o causo</button>
         </div>
       </article>
@@ -57,16 +78,16 @@
           <h2 style="margin:0;font-family:'Young Serif',serif;font-weight:400;font-size:34px;line-height:1.2">João Pessoa: um refúgio de qualidade de vida, mas e o transporte para todos?</h2>
         </div>
         <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:24px 32px 28px">
-          <div style="border-left:8px solid #7A7F33;padding-left:16px;font-size:15px"><strong style="display:block">Referência</strong>Figuras da minha análise técnica sobre o transporte público em João Pessoa.</div>
+          <p style="margin:0;font-size:17px">Nos últimos anos, João Pessoa, a encantadora capital da Paraíba, tornou-se o destino dos sonhos para muitas pessoas de várias regiões do país.</p>
           <button type="button" aria-haspopup="dialog" style="align-self:flex-start;background:#8E3A24;color:#FFFFFF;border:0;border-radius:2px;font:600 15px 'Work Sans',sans-serif;padding:12px 22px;cursor:pointer">Ler o causo</button>
         </div>
       </article>
       <article data-abre="confins-do-imperio" style="display:flex;flex-direction:column;background:#F8ECD9;color:#2C1C14;cursor:pointer">
         <div style="background:#8E3A24;color:#FFFFFF;padding:32px;min-height:190px;box-sizing:border-box;display:flex;align-items:flex-end;flex:none">
-          <h2 style="margin:0;font-family:'Young Serif',serif;font-weight:400;font-size:34px;line-height:1.2">Nos Confins do Império</h2>
+          <h2 style="margin:0;font-family:'Young Serif',serif;font-weight:400;font-size:34px;line-height:1.2">Nos Confins do Império: ocupação da Amazônia Ocidental, fronteiras, navegação e comércio (1822-1870)</h2>
         </div>
         <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:24px 32px 28px">
-          <div style="border-left:8px solid #7A7F33;padding-left:16px;font-size:15px"><strong style="display:block">Referência</strong>AMARAL, J. <cite>Nos Confins do Império: ocupação da Amazônia Ocidental, fronteiras, navegação e comércio (1822–1870)</cite>. Mapas para tese de doutorado.</div>
+          <p style="margin:0;font-size:17px">Imagine-se em 1852, quando a Província do Amazonas estava prestes a se tornar uma peça vital no xadrez geopolítico do Império Brasileiro.</p>
           <button type="button" aria-haspopup="dialog" style="align-self:flex-start;background:#8E3A24;color:#FFFFFF;border:0;border-radius:2px;font:600 15px 'Work Sans',sans-serif;padding:12px 22px;cursor:pointer">Ler o causo</button>
         </div>
       </article>
@@ -75,16 +96,25 @@
           <h2 style="margin:0;font-family:'Young Serif',serif;font-weight:400;font-size:34px;line-height:1.2">Navegando no Mundo das Abelhas: a cartografia secreta da nidificação</h2>
         </div>
         <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:24px 32px 28px">
-          <div style="border-left:8px solid #7A7F33;padding-left:16px;font-size:15px"><strong style="display:block">Referência</strong>VAZ, M. A. Mapa para artigo científico sobre nidificação de abelhas (em construção).</div>
+          <p style="margin:0;font-size:17px">Bem-vindos a um mundo onde a importância da cartografia se encontra com os segredos da natureza!</p>
+          <button type="button" aria-haspopup="dialog" style="align-self:flex-start;background:#8E3A24;color:#FFFFFF;border:0;border-radius:2px;font:600 15px 'Work Sans',sans-serif;padding:12px 22px;cursor:pointer">Ler o causo</button>
+        </div>
+      </article>
+      <article data-abre="abelhas-piaui" style="display:flex;flex-direction:column;background:#F8ECD9;color:#2C1C14;cursor:pointer">
+        <div style="background:#7A7F33;color:#FFFFFF;padding:32px;min-height:190px;box-sizing:border-box;display:flex;align-items:flex-end;flex:none">
+          <h2 style="margin:0;font-family:'Young Serif',serif;font-weight:400;font-size:34px;line-height:1.2">Abelhas na Roça e na Mata: a cartografia da Caatinga piauiense</h2>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:24px 32px 28px">
+          <p style="margin:0;font-size:17px">No semiárido do Piauí, as abelhas e a agricultura familiar dividem a mesma paisagem: quintais, hortas, roças e pedaços de Caatinga.</p>
           <button type="button" aria-haspopup="dialog" style="align-self:flex-start;background:#8E3A24;color:#FFFFFF;border:0;border-radius:2px;font:600 15px 'Work Sans',sans-serif;padding:12px 22px;cursor:pointer">Ler o causo</button>
         </div>
       </article>
       <article data-abre="pequenas-cidades" style="display:flex;flex-direction:column;background:#F8ECD9;color:#2C1C14;cursor:pointer">
-        <div style="background:#7A7F33;color:#FFFFFF;padding:32px;min-height:190px;box-sizing:border-box;display:flex;align-items:flex-end;flex:none">
+        <div style="background:#8E3A24;color:#FFFFFF;padding:32px;min-height:190px;box-sizing:border-box;display:flex;align-items:flex-end;flex:none">
           <h2 style="margin:0;font-family:'Young Serif',serif;font-weight:400;font-size:34px;line-height:1.2">Navegando nas Pequenas Cidades: a cartografia da sustentabilidade</h2>
         </div>
         <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:24px 32px 28px">
-          <div style="border-left:8px solid #7A7F33;padding-left:16px;font-size:15px"><strong style="display:block">Referência</strong>Mapa para uma tese de doutorado sobre sustentabilidade em pequenas cidades.</div>
+          <p style="margin:0;font-size:17px">Bem-vindos a uma jornada emocionante pelas entranhas das pequenas cidades e sua busca pela sustentabilidade!</p>
           <button type="button" aria-haspopup="dialog" style="align-self:flex-start;background:#8E3A24;color:#FFFFFF;border:0;border-radius:2px;font:600 15px 'Work Sans',sans-serif;padding:12px 22px;cursor:pointer">Ler o causo</button>
         </div>
       </article>
@@ -113,22 +143,39 @@
 </footer>
 </div>
 
-<!-- ===== CAUSO 1: Ilha de Deus: história de resistência e transformação ===== -->
+<!-- ===== CAUSO 1: Ilha de Deus: uma história de resistência e transformação ===== -->
 <dialog class="causo" id="ilha-de-deus" aria-labelledby="t-ilha-de-deus">
   <div style="position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:12px 16px;background:#8E3A24">
     <form method="dialog" style="margin:0"><button style="background:#2C1C14;color:#FFFFFF;border:0;border-radius:2px;font:600 14px 'Work Sans',sans-serif;padding:10px 18px;cursor:pointer">Fechar ✕</button></form>
   </div>
   <div style="background:#8E3A24;color:#FFFFFF;padding:8px 48px 40px">
-    <h2 id="t-ilha-de-deus" style="margin:0;font-size:40px;line-height:1.2">Ilha de Deus: história de resistência e transformação</h2>
+    <h2 id="t-ilha-de-deus" style="margin:0;font-size:40px;line-height:1.2">Ilha de Deus: uma história de resistência e transformação</h2>
   </div>
   <div style="display:flex;flex-direction:column;gap:28px;padding:40px 48px 48px">
-    <!-- SEU TEXTO: troque o parágrafo abaixo pelo causo. Um <p> para cada parágrafo. -->
-    <p style="margin:0;max-width:64ch;font-size:18px">Este causo ainda está sendo escrito. Enquanto isso, o projeto completo está no Behance.</p>
-    <!-- SUAS IMAGENS: coloque os arquivos em imagens/causos/ e tire as marcas de comentário da linha abaixo.
-    <img src="imagens/causos/ilha-de-deus-1.jpg" alt="Descreva o mapa aqui">
-    -->
-    <div style="border-left:8px solid #7A7F33;padding-left:16px;font-size:15px"><strong style="display:block">Referência</strong>Figuras para o livro <cite>Ilha de Deus: história de resistência e transformação</cite>, de C. Q. Jucá e V. Dourado.</div>
-    <div style="display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px"><a class="claro" href="https://www.behance.net/gallery/180191883/ILHA-DE-DEUS-historia-de-resistencia-e-transformacao" target="_blank" rel="noopener" style="color:#8E3A24;font-weight:600;padding:8px 0">Ver no Behance</a><a class="claro" href="https://diagonal.social/livro-ilha-de-deus-uma-historia-de-resistencia-e-transformacao/#formularioLivro" target="_blank" rel="noopener" style="color:#8E3A24;font-weight:600;padding:8px 0">Baixar o livro</a></div>
+    <p style="margin:0;max-width:64ch;font-size:18px">Era uma vez uma Ilha sem Deus... Mas por causa do esforço incansável de sua comunidade ela, hoje, é uma Ilha de Deus!</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Esse seria o enredo perfeito para um conto de fadas, não que a vida real não possa ter finais felizes até porque a Ilha de Deus está tendo um encaminhamento, digo encaminhamento porque o final ainda está longe de chegar, para um final feliz, porém esse encaminhamento não foi nada simples, rápido ou fácil.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">A Ilha de Deus é uma Zona Especial de Interesse Social inserida no Parque Natural Municipal dos Manguezais Josué de Castro na cidade do Recife, Pernambuco, sendo o parque uma das maiores extensões de mangue em ambiente urbano do país.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Nesse momento me pergunto se você que está lendo isso agora tem ideia do que é ser uma comunidade, no meio de um mangue urbano, esquecida pela administração pública. É ter seus moradores denominados como “PÉ DE LAMA” e ser conhecida como “BERÇO DE CRIMINOSOS”. Agora, me pergunto se você sabe o que é ser uma comunidade, no meio de um mangue urbano, lembrada pela administração pública. É ser exemplo de como o poder público pode e deve trabalhar em função do povo e de suas particularidades, ser exemplo de cidadania, exportar talentos, conhecimento e cultura.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Uma comunidade no meio de um mangue urbano lembrada pela administração pública é o que se tornou a Ilha de Deus, e esse lembrete se deu e se dá todos os dias graças à força de vontade de sua comunidade que nunca desistiu e batalhou pelos seus direitos, ao olhar da política e a vários profissionais dedicados a suas profissões e juramentos que fizeram uma Ilha antes conhecida por ser Sem Deus, receber e exalar Deus por todas as suas ruas, casas, praças...</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Eu tive a honra, através da elaboração e reconstituição de alguns mapas e imagens, de contribuir para que a história da Ilha de Deus possa ser conhecida por milhares no livro <cite>Ilha de Deus: uma história de resistência e transformação</cite> de <a href="https://www.linkedin.com/in/carolina-de-queiroga-juc%C3%A1-11b15b128/" target="_blank" rel="noopener">Carolina de Queiroga Jucá</a> e <a href="https://www.linkedin.com/in/vilma-dourado-58a83751/" target="_blank" rel="noopener">Vilma Dourado</a>, então desde já deixo meu mais sincero obrigada à <a href="https://diagonal.social/" target="_blank" rel="noopener">Diagonal</a> pela grande oportunidade e parabéns por toda dedicação nesse projeto maravilhoso.</p>
+    <figure style="margin:0 auto;width:88%;display:grid;grid-template-columns:1fr 1fr;gap:1px">
+      <button type="button" class="pagina" aria-label="Ampliar a página 50"><img draggable="false" src="imagens/causos/ilha-de-deus-p050.webp" alt="Página 50 do livro: mapa de localização no Recife" width="1333" height="2000" loading="lazy" style="height:auto"></button>
+      <button type="button" class="pagina" aria-label="Ampliar a página 51"><img draggable="false" src="imagens/causos/ilha-de-deus-p051.webp" alt="Página 51 do livro: mapa do bairro do Pina com a Ilha de Deus e as zonas especiais" width="1333" height="2000" loading="lazy" style="height:auto"></button>
+    </figure>
+    <figure class="paginas-meio" style="margin:0">
+      <button type="button" class="pagina" aria-label="Ampliar a página 54"><img draggable="false" src="imagens/causos/ilha-de-deus-p054.webp" alt="Página 54 do livro: material predominante na construção dos domicílios" width="1333" height="2000" loading="lazy" style="height:auto"></button>
+      <button type="button" class="pagina" aria-label="Ampliar a página 66"><img draggable="false" src="imagens/causos/ilha-de-deus-p066.webp" alt="Página 66 do livro: situação atual e cenários propostos" width="1333" height="2000" loading="lazy" style="height:auto"></button>
+      <button type="button" class="pagina" aria-label="Ampliar a página 68"><img draggable="false" src="imagens/causos/ilha-de-deus-p068.webp" alt="Página 68 do livro: localização do reassentamento" width="1333" height="2000" loading="lazy" style="height:auto"></button>
+      <button type="button" class="pagina" aria-label="Ampliar a página 70"><img draggable="false" src="imagens/causos/ilha-de-deus-p070.webp" alt="Página 70 do livro: proposta de reassentamento" width="1333" height="2000" loading="lazy" style="height:auto"></button>
+      <button type="button" class="pagina" aria-label="Ampliar a página 78"><img draggable="false" src="imagens/causos/ilha-de-deus-p078.webp" alt="Página 78 do livro: projeto de reassentamento" width="1333" height="2000" loading="lazy" style="height:auto"></button>
+      <button type="button" class="pagina" aria-label="Ampliar a página 103"><img draggable="false" src="imagens/causos/ilha-de-deus-p103.webp" alt="Página 103 do livro: plantas dos equipamentos, com o que construir e demolir" width="1333" height="2000" loading="lazy" style="height:auto"></button>
+    </figure>
+    <figure style="margin:0 auto;width:88%;display:grid;grid-template-columns:1fr 1fr;gap:1px">
+      <button type="button" class="pagina" aria-label="Ampliar a página 76"><img draggable="false" src="imagens/causos/ilha-de-deus-p076.webp" alt="Página 76 do livro: mapa da Ilha de Deus após a urbanização, parte oeste" width="1333" height="2000" loading="lazy" style="height:auto"></button>
+      <button type="button" class="pagina" aria-label="Ampliar a página 77"><img draggable="false" src="imagens/causos/ilha-de-deus-p077.webp" alt="Página 77 do livro: mapa da Ilha de Deus após a urbanização, parte leste" width="1333" height="2000" loading="lazy" style="height:auto"></button>
+    </figure>
+    <div style="border-left:8px solid #7A7F33;padding-left:16px;font-size:15px"><strong style="display:block">Referência</strong>JUCÁ, Carolina de Queiroga; DOURADO, Vilma. <strong>Ilha de Deus</strong>: uma história de resistência e transformação. São Paulo: Diagonal Empreendimentos e Gestão de Negócios, 2021. ISBN 978-65-996794-0-7.</div>
+    <div style="display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px"><a class="claro" href="https://diagonal.social/livro-ilha-de-deus-uma-historia-de-resistencia-e-transformacao/#formularioLivro" target="_blank" rel="noopener" style="color:#8E3A24;font-weight:600;padding:8px 0">Baixar o livro</a></div>
   </div>
 </dialog>
 
@@ -141,13 +188,17 @@
     <h2 id="t-noite-contra-ataca" style="margin:0;font-size:40px;line-height:1.2">A Noite Contra-Ataca: o confronto com o invisível</h2>
   </div>
   <div style="display:flex;flex-direction:column;gap:28px;padding:40px 48px 48px">
-    <!-- SEU TEXTO: troque o parágrafo abaixo pelo causo. Um <p> para cada parágrafo. -->
-    <p style="margin:0;max-width:64ch;font-size:18px">Este causo ainda está sendo escrito. Enquanto isso, o projeto completo está no Behance.</p>
-    <!-- SUAS IMAGENS: coloque os arquivos em imagens/causos/ e tire as marcas de comentário da linha abaixo.
-    <img src="imagens/causos/noite-contra-ataca-1.jpg" alt="Descreva o mapa aqui">
-    -->
-    <div style="border-left:8px solid #7A7F33;padding-left:16px;font-size:15px"><strong style="display:block">Referência</strong>Mapas técnicos da minha dissertação de mestrado sobre a covid-19 em Pernambuco.</div>
-    <div style="display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px"><a class="claro" href="https://www.behance.net/gallery/210058713/A-NOITE-CONTRA-ATACA-o-confronto-com-o-invisivel" target="_blank" rel="noopener" style="color:#8E3A24;font-weight:600;padding:8px 0">Ver no Behance</a></div>
+    <p style="margin:0;max-width:64ch;font-size:18px">Recife. 2020. Silêncio.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">A cidade, que antes pulsava ao som do maracatu, embolada, frevo e ciranda, agora estava mergulhada em um vazio assustador. Não era apenas a ausência do ritmo, mas o medo invisível que pairava no ar. A COVID-19 não era apenas uma doença; era uma força implacável que transformava o simples ato de respirar em algo mortal.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">A humanidade parecia indefesa. Medo e incerteza dominavam o cenário. Porém, em meio ao caos, os verdadeiros heróis surgiram. Cientistas armados com dados e tecnologias avançadas tomaram para si a responsabilidade de lutar contra esse inimigo invisível. Eles sabiam que não poderiam vencer lutando às cegas. Precisavam enxergar no escuro.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Acima de nós, em meio à escuridão do universo, o satélite Suomi NPP/VIIRS observava, capturando imagens do avanço da COVID-19. Cada ponto luminoso nas imagens noturnas marcava uma área de maior contágio, revelando uma ironia cruel: onde a luz brilhasse mais forte, a doença se espalhava com maior ferocidade.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Com essa descoberta, os cientistas desenvolveram um plano ousado: usar as informações capturadas pelo satélite para prever os movimentos da COVID-19 e implementar estratégias precisas de contenção. As rodovias que ligavam as cidades se tornaram corredores de dados, e as luzes da noite, que antes revelavam o avanço do inimigo, agora seriam usadas para combatê-lo e salvar vidas.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Na noite em que as cidades mais afetadas se iluminaram de maneira controlada, refletindo a estratégia montada a partir dos dados do satélite, o vírus, que parecia imbatível, começou a recuar. A ciência, através da tecnologia e do esforço humano, havia descoberto o ponto fraco do inimigo invisível: a solidão.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Era a solidão que o vírus impunha, obrigando a humanidade a viver isolada, enclausurada pelo medo. As ruas vazias e o silêncio opressor refletiam o vazio que a COVID-19 criou, afastando as pessoas e rompendo os laços que sustentavam a vida cotidiana. No entanto, foi essa mesma separação forçada que revelou o caminho para a vitória. Separados fisicamente, mas unidos por um propósito, as pessoas, ao se distanciar, cortaram o caminho pelo qual o vírus se espalhava, e a ciência usou essa tática para virar o jogo. A solidão que trouxe dor e sofrimento se tornou, paradoxalmente, a arma mais eficaz para derrotar o inimigo invisível.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">No fim, a COVID-19, que parecia invencível, foi derrotada. Não pela força, mas pela inteligência, pela luz fria da ciência. O Suomi NPP/VIIRS, que observava tudo do alto, continuou a registrar um mundo onde a ciência brilhou mais forte que a escuridão da pandemia.</p>
+    <video src="imagens/causos/noite-contra-ataca.mp4" poster="imagens/causos/noite-contra-ataca.jpg" autoplay loop muted playsinline preload="metadata" controls controlslist="nodownload noplaybackrate" disablepictureinpicture disableremoteplayback oncontextmenu="return false" aria-label="Mapa animado da covid-19 em Pernambuco" style="display:block;width:100%;height:auto"></video>
+    <div style="border-left:8px solid #7A7F33;padding-left:16px;font-size:15px"><strong style="display:block">Referência</strong>CANDEIA, Bruna Araujo. <strong>Análise espaço temporal da COVID-19 e sensoriamento remoto noturno</strong>: caso Pernambuco, Brasil. 2021. 155 f. Dissertação (Mestrado em Ciências Geodésicas e Tecnologias da Geoinformação) – Centro de Tecnologia e Geociências, Universidade Federal de Pernambuco, Recife, 2021. Disponível em: <span style="word-break:break-all">https://repositorio.ufpe.br/handle/123456789/40092</span>. Acesso em: 30 dez. 2026.</div>
+    <div style="display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px"><a class="claro" href="https://repositorio.ufpe.br/handle/123456789/40092" target="_blank" rel="noopener" style="color:#8E3A24;font-weight:600;padding:8px 0">Baixar a dissertação</a></div>
   </div>
 </dialog>
 
@@ -160,13 +211,25 @@
     <h2 id="t-joao-pessoa" style="margin:0;font-size:40px;line-height:1.2">João Pessoa: um refúgio de qualidade de vida, mas e o transporte para todos?</h2>
   </div>
   <div style="display:flex;flex-direction:column;gap:28px;padding:40px 48px 48px">
-    <!-- SEU TEXTO: troque o parágrafo abaixo pelo causo. Um <p> para cada parágrafo. -->
-    <p style="margin:0;max-width:64ch;font-size:18px">Este causo ainda está sendo escrito. Enquanto isso, o projeto completo está no Behance.</p>
-    <!-- SUAS IMAGENS: coloque os arquivos em imagens/causos/ e tire as marcas de comentário da linha abaixo.
-    <img src="imagens/causos/joao-pessoa-1.jpg" alt="Descreva o mapa aqui">
-    -->
-    <div style="border-left:8px solid #7A7F33;padding-left:16px;font-size:15px"><strong style="display:block">Referência</strong>Figuras da minha análise técnica sobre o transporte público em João Pessoa.</div>
-    <div style="display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px"><a class="claro" href="https://www.behance.net/gallery/212866347/E-O-TRANSPORTE-PARA-TODOS" target="_blank" rel="noopener" style="color:#8E3A24;font-weight:600;padding:8px 0">Ver no Behance</a></div>
+    <p style="margin:0;max-width:64ch;font-size:18px">Nos últimos anos, João Pessoa, a encantadora capital da Paraíba, tornou-se o destino dos sonhos para muitas pessoas de várias regiões do país. Esse movimento ganhou força especialmente após a pandemia de COVID-19, quando muitos buscaram uma cidade com melhor qualidade de vida e custos relativamente mais baixos em comparação com grandes centros urbanos. E os números comprovam: de acordo com o Censo 2022 do IBGE, João Pessoa ocupa a última posição entre as 20 cidades mais populosas do Brasil, mas foi a capital que mais cresceu nos últimos 12 anos, com um impressionante aumento populacional de 15,3%. E não é só no Nordeste! Considerando todas as cidades do país, a capital paraibana teve o quarto maior crescimento.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Com esse crescimento acelerado, surgem desafios que a cidade precisa encarar – e um dos principais é o transporte público. Afinal, como garantir que João Pessoa continue sendo esse refúgio de qualidade de vida, mesmo diante de uma população em expansão e da necessidade de uma mobilidade eficiente e sustentável?</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Para responder a essa questão, é possível realizar uma análise espacial para compreender melhor a distribuição do transporte público na cidade. O foco deve ser avaliar o acesso ao transporte coletivo, a eficiência da rede de ônibus e os impactos sociais e ambientais decorrentes da falta de transporte adequado em diferentes regiões da cidade.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Os mapas contam uma história: a cidade cresceu rápido, mas o transporte público ainda está tentando acompanhar o ritmo. Áreas mais populosas têm paradas de ônibus bem distribuídas, mas bairros menos densos e com menor poder aquisitivo ficam um pouco esquecidos.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Para que João Pessoa continue acolhedora e com qualidade de vida, é importante pensar em um transporte mais inclusivo. Um ajuste na distribuição das linhas e paradas de ônibus pode fazer toda a diferença, ajudando a conectar melhor os moradores e a garantir que todos possam se locomover de forma prática e sustentável. No fim das contas, o segredo é crescer junto, garantindo que cada canto da cidade tenha acesso a uma mobilidade mais eficiente e que esse refúgio continue sendo o destino dos sonhos para muita gente.</p>
+    <div class="mapas-jp">
+      <button type="button" class="pagina" aria-label="Ampliar: Bairros de João Pessoa em 2022"><img draggable="false" src="imagens/causos/joao-pessoa-01-bairros.webp" alt="Bairros de João Pessoa em 2022" loading="lazy"></button>
+      <button type="button" class="pagina" aria-label="Ampliar: Espacialização das paradas de ônibus"><img draggable="false" src="imagens/causos/joao-pessoa-02-paradas.webp" alt="Espacialização das paradas de ônibus" loading="lazy"></button>
+      <button type="button" class="pagina" aria-label="Ampliar: Área de cobertura a 500 metros de caminhada das paradas"><img draggable="false" src="imagens/causos/joao-pessoa-03-cobertura.webp" alt="Área de cobertura a 500 metros de caminhada das paradas" loading="lazy"></button>
+      <button type="button" class="pagina" aria-label="Ampliar: Densidade populacional em 2021 por bairro"><img draggable="false" src="imagens/causos/joao-pessoa-04-densidade.webp" alt="Densidade populacional em 2021 por bairro" loading="lazy"></button>
+      <button type="button" class="pagina" aria-label="Ampliar: Densidade populacional e área de cobertura"><img draggable="false" src="imagens/causos/joao-pessoa-05-densidade-cobertura.webp" alt="Densidade populacional e área de cobertura" loading="lazy"></button>
+      <button type="button" class="pagina" aria-label="Ampliar: Área descoberta e densidade populacional"><img draggable="false" src="imagens/causos/joao-pessoa-06-descoberta-densidade.webp" alt="Área descoberta e densidade populacional" loading="lazy"></button>
+      <button type="button" class="pagina" aria-label="Ampliar: Poder de compra em 2021 por bairro"><img draggable="false" src="imagens/causos/joao-pessoa-07-poder-compra.webp" alt="Poder de compra em 2021 por bairro" loading="lazy"></button>
+      <button type="button" class="pagina" aria-label="Ampliar: Poder de compra e área de cobertura"><img draggable="false" src="imagens/causos/joao-pessoa-08-poder-compra-cobertura.webp" alt="Poder de compra e área de cobertura" loading="lazy"></button>
+      <button type="button" class="pagina" aria-label="Ampliar: Área descoberta e poder de compra"><img draggable="false" src="imagens/causos/joao-pessoa-09-descoberta-poder-compra.webp" alt="Área descoberta e poder de compra" loading="lazy"></button>
+      <button type="button" class="pagina" aria-label="Ampliar: Áreas descobertas pelo serviço de ônibus"><img draggable="false" src="imagens/causos/joao-pessoa-10-descobertas-onibus.webp" alt="Áreas descobertas pelo serviço de ônibus" loading="lazy"></button>
+      <button type="button" class="pagina" aria-label="Ampliar: Áreas descobertas e mancha urbana"><img draggable="false" src="imagens/causos/joao-pessoa-11-descobertas-mancha.webp" alt="Áreas descobertas e mancha urbana" loading="lazy"></button>
+    </div>
+    <div style="border-left:8px solid #7A7F33;padding-left:16px;font-size:15px"><strong>Estudo independente</strong>, feito por curiosidade.</div>
   </div>
 </dialog>
 
@@ -176,16 +239,33 @@
     <form method="dialog" style="margin:0"><button style="background:#2C1C14;color:#FFFFFF;border:0;border-radius:2px;font:600 14px 'Work Sans',sans-serif;padding:10px 18px;cursor:pointer">Fechar ✕</button></form>
   </div>
   <div style="background:#8E3A24;color:#FFFFFF;padding:8px 48px 40px">
-    <h2 id="t-confins-do-imperio" style="margin:0;font-size:40px;line-height:1.2">Nos Confins do Império</h2>
+    <h2 id="t-confins-do-imperio" style="margin:0;font-size:40px;line-height:1.2">Nos Confins do Império: ocupação da Amazônia Ocidental, fronteiras, navegação e comércio (1822-1870)</h2>
   </div>
   <div style="display:flex;flex-direction:column;gap:28px;padding:40px 48px 48px">
-    <!-- SEU TEXTO: troque o parágrafo abaixo pelo causo. Um <p> para cada parágrafo. -->
-    <p style="margin:0;max-width:64ch;font-size:18px">Este causo ainda está sendo escrito. Enquanto isso, o projeto completo está no Behance.</p>
-    <!-- SUAS IMAGENS: coloque os arquivos em imagens/causos/ e tire as marcas de comentário da linha abaixo.
-    <img src="imagens/causos/confins-do-imperio-1.jpg" alt="Descreva o mapa aqui">
-    -->
-    <div style="border-left:8px solid #7A7F33;padding-left:16px;font-size:15px"><strong style="display:block">Referência</strong>AMARAL, J. <cite>Nos Confins do Império: ocupação da Amazônia Ocidental, fronteiras, navegação e comércio (1822–1870)</cite>. Mapas para tese de doutorado.</div>
-    <div style="display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px"><a class="claro" href="https://www.behance.net/gallery/180707653/NOS-CONFINS-DO-IMPERIO" target="_blank" rel="noopener" style="color:#8E3A24;font-weight:600;padding:8px 0">Ver no Behance</a></div>
+    <p style="margin:0;max-width:64ch;font-size:18px">Em um mundo onde a corrida pelo controle de territórios e rotas comerciais era uma realidade implacável, a cartografia se ergueu como a bússola que guiou os destinos da Província do Amazonas no século XIX. Este não é apenas um capítulo empoeirado da história, mas uma aventura repleta de estratégias, reviravoltas e, é claro, mapas que delinearam o destino da Amazônia Ocidental.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Imagine-se em 1852, quando a Província do Amazonas estava prestes a se tornar uma peça vital no xadrez geopolítico do Império Brasileiro. A política centralizadora do Segundo Reinado estava em pleno vapor, e o desafio era claro: garantir a soberania na vastidão da Amazônia Ocidental, enquanto os Estados Unidos da América e as nações europeias olhavam com olhos famintos para essa rica terra.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Nossos protagonistas nessa história não são cavaleiros de armadura reluzente, mas sim estrategistas jurídicos e administrativos. Eles desenharam as fronteiras não com espadas, mas com canetas e compassos. A cartografia se tornou o aliado supremo nessa batalha, traçando os limites da influência imperial e garantindo que o território fosse defendido.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">O cenário geopolítico da época era como um tabuleiro de xadrez onde as nações disputavam suas peças. Inglaterra, França e os Estados Unidos cobiçavam as rotas mercantis oceânicas, e a América do Sul se tornou um alvo tentador. A navegação a vapor pelo rio Amazonas parecia o caminho mais curto para essa riqueza, e aí começava a disputa.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">O século 19 trouxe intensos conflitos na Bacia do Prata, e o comércio entre a Europa, os Estados Unidos e os países vizinhos, como Bolívia e Peru, estava em jogo. Contratos de navegação e comércio foram firmados com as nações europeias e americanas, permitindo a entrada de navios estrangeiros em rios que cruzavam o território brasileiro. A soberania do Brasil sobre rios como o Madeira, Solimões e Amazonas estava ameaçada.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Mas o Império não ficou de braços cruzados. Em vez de ceder à pressão pela abertura dos rios à navegação estrangeira, ele buscou acordos bilaterais com os países ribeirinhos e manteve os rios fechados para estrangeiros não ribeirinhos. Foi um jogo diplomático ardiloso que preservou a soberania brasileira.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">A questão das fronteiras se tornou crucial, e a cartografia desempenhou um papel fundamental na definição das linhas que demarcavam o território do Brasil. Enquanto isso, a Província do Amazonas começava a se transformar, com investimentos em comunicação, expedições de reconhecimento e a criação de instituições jurídicas e policiais que controlavam a região.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Em meio a tudo isso, a cartografia permaneceu como o farol que guiou essa jornada. Ela não apenas desenhou mapas, mas também traçou o destino de uma região vasta e misteriosa. A Amazônia Ocidental não era apenas um território no papel, mas uma parte vital do que tornou o Brasil uma nação unida.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Portanto, ao olharmos para essa história repleta de estratégias e desafios, lembremos que os mapas são mais do que meras representações geográficas. Eles são as ferramentas que moldaram o destino da Província do Amazonas e garantiram a soberania do Brasil na Amazônia Ocidental. E, assim, a cartografia continua a ser uma testemunha silenciosa da luta pela defesa do território e pela construção da nação.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Ah, a cartografia! É como desvendar um tesouro cheio de detalhes fascinantes, tudo graças à <a class="claro" href="https://repositorio.ufpe.br/handle/123456789/33625" target="_blank" rel="noopener" style="color:#8E3A24;font-weight:600">pesquisa e narrativa</a> brilhantes de Josali do Amaral.</p>
+    <div class="mapas-cf">
+      <button type="button" class="pagina" aria-label="Ampliar: Hipótese de rota pelos rios Amazonas, Solimões, Marañon, Madeira e Beni (1840-1850)"><img draggable="false" src="imagens/causos/confins-01-hipotese-amazonas-solimoes.webp" alt="Hipótese de rota pelos rios Amazonas, Solimões, Marañon, Madeira e Beni (1840-1850)" loading="lazy"></button>
+      <button type="button" class="pagina" aria-label="Ampliar: Ocupação do rio Madeira (1852-1866)"><img draggable="false" src="imagens/causos/confins-02-ocupacao-madeira.webp" alt="Ocupação do rio Madeira (1852-1866)" loading="lazy"></button>
+      <button type="button" class="pagina" aria-label="Ampliar: Hipótese de rota pelos rios Amazonas, Negro, Orinoco, Solimões, Marañon, Madeira e Beni (1840-1850)"><img draggable="false" src="imagens/causos/confins-03-hipotese-negro-orinoco.webp" alt="Hipótese de rota pelos rios Amazonas, Negro, Orinoco, Solimões, Marañon, Madeira e Beni (1840-1850)" loading="lazy"></button>
+      <button type="button" class="pagina" aria-label="Ampliar: Curso dos rios Juruá e Purus"><img draggable="false" src="imagens/causos/confins-04-jurua-purus.webp" alt="Curso dos rios Juruá e Purus" loading="lazy"></button>
+      <button type="button" class="pagina" aria-label="Ampliar: Curso dos rios Amazonas, Madeira, Mamoré e Guaporé"><img draggable="false" src="imagens/causos/confins-05-madeira-mamore-guapore.webp" alt="Curso dos rios Amazonas, Madeira, Mamoré e Guaporé" loading="lazy"></button>
+      <button type="button" class="pagina" aria-label="Ampliar: Curso dos rios Madeira, Beni, Solimões, Marañon e Ucayali"><img draggable="false" src="imagens/causos/confins-06-madeira-beni-ucayali.webp" alt="Curso dos rios Madeira, Beni, Solimões, Marañon e Ucayali" loading="lazy"></button>
+      <button type="button" class="pagina" aria-label="Ampliar: Expedição ao rio Abacaxi (1852)"><img draggable="false" src="imagens/causos/confins-07-expedicao-abacaxi.webp" alt="Expedição ao rio Abacaxi (1852)" loading="lazy"></button>
+      <button type="button" class="pagina" aria-label="Ampliar: Expedição ao rio Purus (1852)"><img draggable="false" src="imagens/causos/confins-08-expedicao-purus.webp" alt="Expedição ao rio Purus (1852)" loading="lazy"></button>
+      <button type="button" class="pagina" aria-label="Ampliar: Rota da primeira viagem de navio a vapor Manaus-Iquitos (1853)"><img draggable="false" src="imagens/causos/confins-09-manaus-iquitos.webp" alt="Rota da primeira viagem de navio a vapor Manaus-Iquitos (1853)" loading="lazy"></button>
+      <button type="button" class="pagina" aria-label="Ampliar: Primeira viagem do vapor Marajó, de Manaus a Belém (1853)"><img draggable="false" src="imagens/causos/confins-10-vapor-marajo.webp" alt="Primeira viagem do vapor Marajó, de Manaus a Belém (1853)" loading="lazy"></button>
+    </div>
+    <div style="border-left:8px solid #7A7F33;padding-left:16px;font-size:15px"><strong style="display:block">Referência</strong>AMARAL, Josali do. <strong>Nos confins do Império</strong>: ocupação da Amazônia Ocidental, fronteiras, navegação e comércio (1822-1870). 2018. 373 f. Tese (Doutorado em História) – Centro de Filosofia e Ciências Humanas, Universidade Federal de Pernambuco, Recife, 2018. Disponível em: <span style="word-break:break-all">https://repositorio.ufpe.br/handle/123456789/33625</span>. Acesso em: 30 dez. 2026.</div>
+    <div style="display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px"><a class="claro" href="https://repositorio.ufpe.br/handle/123456789/33625" target="_blank" rel="noopener" style="color:#8E3A24;font-weight:600;padding:8px 0">Baixar a tese</a></div>
   </div>
 </dialog>
 
@@ -198,37 +278,79 @@
     <h2 id="t-mundo-das-abelhas" style="margin:0;font-size:40px;line-height:1.2">Navegando no Mundo das Abelhas: a cartografia secreta da nidificação</h2>
   </div>
   <div style="display:flex;flex-direction:column;gap:28px;padding:40px 48px 48px">
-    <!-- SEU TEXTO: troque o parágrafo abaixo pelo causo. Um <p> para cada parágrafo. -->
-    <p style="margin:0;max-width:64ch;font-size:18px">Este causo ainda está sendo escrito. Enquanto isso, o projeto completo está no Behance.</p>
-    <!-- SUAS IMAGENS: coloque os arquivos em imagens/causos/ e tire as marcas de comentário da linha abaixo.
-    <img src="imagens/causos/mundo-das-abelhas-1.jpg" alt="Descreva o mapa aqui">
-    -->
-    <div style="border-left:8px solid #7A7F33;padding-left:16px;font-size:15px"><strong style="display:block">Referência</strong>VAZ, M. A. Mapa para artigo científico sobre nidificação de abelhas (em construção).</div>
-    <div style="display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px"><a class="claro" href="https://www.behance.net/gallery/180736233/NAVEGANDO-NO-MUNDO-DAS-ABELHAS" target="_blank" rel="noopener" style="color:#8E3A24;font-weight:600;padding:8px 0">Ver no Behance</a></div>
+    <p style="margin:0;max-width:64ch;font-size:18px">Bem-vindos a um mundo onde a importância da cartografia se encontra com os segredos da natureza! Imagine-se explorando a mágica Caatinga, um reino semiárido que abriga uma incrível diversidade de abelhas indígenas, polinizadores vitais das plantas nativas.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Aqui, na Caatinga, mais de 190 espécies de abelhas, incluindo 18 do grupo Meliponíneo, desempenham papéis essenciais na preservação das plantas nativas. Mas a pergunta que nos intrigou foi: será que a orientação das abelhas na nidificação tem alguma relação com os pontos cardeais e colaterais?</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Nossa aventura nos levou à ensolarada Santana do Seridó, no Rio Grande do Norte, especificamente na encantadora Fazenda Morada da Jandaíra. Munidos de fita métrica, um smartphone com bússola digital e uma mini-estação meteorológica, embarcamos na missão de desvendar esse mistério.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Ao medir os ninhos das abelhas com precisão, começamos a notar um padrão fascinante. As abelhas <em>Melipona subnitida</em> Ducke e <em>Frieseomelitta</em> sp. parecem ter suas preferências quando se trata de hospedeiros vegetais. Elas frequentemente escolhem os majestosos <em>Commiphora leptophloeos</em> e os impressionantes <em>Poincianella pyramidalis</em> para construir seus ninhos.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Mas o que realmente nos deixou boquiabertos foi a relação entre essas abelhas e a orientação magnética. Parece que cada espécie tem seu próprio senso de direção. As abelhas <em>M. subnitida</em> Ducke têm um gosto especial pela direção Noroeste (NW) na hora de construir seus ninhos. Já as abelhas <em>Frieseomelitta</em> sp. são um tanto mais aventureiras, escolhendo qualquer orientação magnética, exceto entre os ângulos 270 e 315º.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Nossos mapas e observações nos fizeram perceber que a cartografia não se limita apenas aos mapas convencionais. Ela nos ajuda a decifrar os segredos da natureza e entender as complexas relações entre as espécies. Cada ponto cardeal e colateral torna-se uma coordenada em um mapa invisível que guia as abelhas em sua missão vital de polinização.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Portanto, na próxima vez que você pensar em cartografia, lembre-se de que ela não está apenas nos mapas geográficos, mas também nos mapas das criaturas que compartilham este planeta conosco. Cada detalhe, cada direção, é uma parte importante do que torna a natureza tão fascinante e surpreendente.</p>
+    <button type="button" class="pagina" aria-label="Ampliar: Ninhos de abelhas nativas em árvores da Fazenda Morada da Jandaíra, Santana do Seridó (RN)"><img draggable="false" src="imagens/causos/abelhas-01-ninhos-serido.jpg" alt="Ninhos de abelhas nativas em árvores da Fazenda Morada da Jandaíra, Santana do Seridó (RN)" loading="lazy"></button>
+    <div style="border-left:8px solid #7A7F33;padding-left:16px;font-size:15px"><strong style="display:block">Referência</strong>VAZ, Milena Almeida; AQUINO, Italo de Souza; CRUZ, George Rodrigo Beltrão da; BARBOSA, Alex da Silva; MEDEIROS, Geovergue Rodrigues; BORGES, Péricles de Farias. Comportamento de nidificação de <em>Melipona subnitida</em> (Ducke, 1910) e <em>Frieseomelitta</em> sp. no Seridó oriental do Rio Grande do Norte, Brasil. <strong>Research, Society and Development</strong>, v. 10, n. 8, e55610817725, 2021. DOI: 10.33448/rsd-v10i8.17725. Disponível em: https://doi.org/10.33448/rsd-v10i8.17725. Acesso em: 30 dez. 2026.</div>
+    <div style="display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px"><a class="claro" href="https://doi.org/10.33448/rsd-v10i8.17725" target="_blank" rel="noopener" style="color:#8E3A24;font-weight:600;padding:8px 0">Ler o artigo</a></div>
+  </div>
+</dialog>
+
+<!-- ===== CAUSO: Abelhas na Roça e na Mata: a cartografia da Caatinga piauiense ===== -->
+<dialog class="causo" id="abelhas-piaui" aria-labelledby="t-abelhas-piaui">
+  <div style="position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:12px 16px;background:#7A7F33">
+    <form method="dialog" style="margin:0"><button style="background:#2C1C14;color:#FFFFFF;border:0;border-radius:2px;font:600 14px 'Work Sans',sans-serif;padding:10px 18px;cursor:pointer">Fechar ✕</button></form>
+  </div>
+  <div style="background:#7A7F33;color:#FFFFFF;padding:8px 48px 40px">
+    <h2 id="t-abelhas-piaui" style="margin:0;font-size:40px;line-height:1.2">Abelhas na Roça e na Mata: a cartografia da Caatinga piauiense</h2>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:28px;padding:40px 48px 48px">
+    <p style="margin:0;max-width:64ch;font-size:18px">No semiárido do Piauí, as abelhas e a agricultura familiar dividem a mesma paisagem: quintais, hortas, roças e pedaços de Caatinga.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Sabendo que a perda de diversidade de polinizadores é uma preocupação, fica a pergunta: como o que existe em volta influencia as abelhas?</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Para responder a essa questão, a pesquisa definiu 16 paisagens em Santana do Piauí, São José do Piauí, Sussuapara e Picos, escolhidas em imagens de satélite e conferidas em campo, com apoio de drone. O uso e a ocupação do solo foram mapeados no QGIS, em oito categorias.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Em cada paisagem, seis armadilhas coloridas (<em>pan traps</em>) esperavam as visitantes. Entre junho de 2022 e abril de 2023, na seca e na chuva, foram coletadas 432 abelhas. A mais abundante foi a <em>Trigona spinipes</em>.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Os mapas contam uma história: onde havia mais área de assentamentos humanos, em sua maior parte de agricultura familiar, havia mais abelhas. Já a variedade de espécies foi maior onde havia mais fragmentos de savana.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Nos quintais, abóbora, tomate-cereja, goiaba, quiabo, maxixe, pimentas e pimentão podem funcionar como ilhas de sobrevivência nos períodos de escassez. Conservar as abelhas passa por manter a vegetação nativa e uma agricultura diversificada.</p>
+    <button type="button" class="pagina" aria-label="Ampliar: Localização dos pontos de coleta de abelhas no estado do Piauí, com imagem de satélite de cada um dos 16 pontos"><img draggable="false" src="imagens/causos/abelhas-piaui-01-pontos-coleta.webp" alt="Localização dos pontos de coleta de abelhas no estado do Piauí, com imagem de satélite de cada um dos 16 pontos" loading="lazy"></button>
+    <div style="border-left:8px solid #7A7F33;padding-left:16px;font-size:15px"><strong style="display:block">Referências</strong><span style="display:block">VAZ, Milena Almeida; VITORINO, Hermeson dos Santos; OLIVEIRA, Natacha; RIBEIRO, Milton César; CRUZ, Denise Dias da. Bee diversity in fragmented native areas and cultivated landscapes in the Piauiense Caatinga. In: ENCONTRO SOBRE ABELHAS, 13., 2023, Ribeirão Preto. <strong>Anais</strong> [...]. Ribeirão Preto: USP, 2024. p. 212. Disponível em: https://rge.fmrp.usp.br/encontro/completo/XIII_Encontro_sobre_Abelhas.pdf. Acesso em: 30 dez. 2026.</span><span style="display:block;margin-top:10px">VAZ, Milena Almeida. <strong>Um olhar para a agricultura familiar</strong>: relevância durante a pandemia de COVID-19, percepção dos agricultores e seu papel na manutenção da diversidade de abelhas no semiárido do Piauí, Nordeste do Brasil. 2025. Tese (Doutorado em Desenvolvimento e Meio Ambiente) – Universidade Federal da Paraíba, João Pessoa, 2025. Disponível em: https://repositorio.ufpb.br/jspui/bitstream/123456789/36348/1/MilenaAlmeidaVaz_Tese.pdf. Acesso em: 30 dez. 2026.</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px"><a class="claro" href="https://rge.fmrp.usp.br/encontro/completo/XIII_Encontro_sobre_Abelhas.pdf" target="_blank" rel="noopener" style="color:#8E3A24;font-weight:600;padding:8px 0">Ler o resumo nos anais</a><a class="claro" href="https://repositorio.ufpb.br/jspui/bitstream/123456789/36348/1/MilenaAlmeidaVaz_Tese.pdf" target="_blank" rel="noopener" style="color:#8E3A24;font-weight:600;padding:8px 0">Ler a tese</a></div>
   </div>
 </dialog>
 
 <!-- ===== CAUSO 6: Navegando nas Pequenas Cidades: a cartografia da sustentabilidade ===== -->
 <dialog class="causo" id="pequenas-cidades" aria-labelledby="t-pequenas-cidades">
-  <div style="position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:12px 16px;background:#7A7F33">
+  <div style="position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:12px 16px;background:#8E3A24">
     <form method="dialog" style="margin:0"><button style="background:#2C1C14;color:#FFFFFF;border:0;border-radius:2px;font:600 14px 'Work Sans',sans-serif;padding:10px 18px;cursor:pointer">Fechar ✕</button></form>
   </div>
-  <div style="background:#7A7F33;color:#FFFFFF;padding:8px 48px 40px">
+  <div style="background:#8E3A24;color:#FFFFFF;padding:8px 48px 40px">
     <h2 id="t-pequenas-cidades" style="margin:0;font-size:40px;line-height:1.2">Navegando nas Pequenas Cidades: a cartografia da sustentabilidade</h2>
   </div>
   <div style="display:flex;flex-direction:column;gap:28px;padding:40px 48px 48px">
-    <!-- SEU TEXTO: troque o parágrafo abaixo pelo causo. Um <p> para cada parágrafo. -->
-    <p style="margin:0;max-width:64ch;font-size:18px">Este causo ainda está sendo escrito. Enquanto isso, o projeto completo está no Behance.</p>
-    <!-- SUAS IMAGENS: coloque os arquivos em imagens/causos/ e tire as marcas de comentário da linha abaixo.
-    <img src="imagens/causos/pequenas-cidades-1.jpg" alt="Descreva o mapa aqui">
-    -->
-    <div style="border-left:8px solid #7A7F33;padding-left:16px;font-size:15px"><strong style="display:block">Referência</strong>Mapa para uma tese de doutorado sobre sustentabilidade em pequenas cidades.</div>
-    <div style="display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px"><a class="claro" href="https://www.behance.net/gallery/180738313/NAVEGANDO-NAS-PEQUENAS-CIDADES" target="_blank" rel="noopener" style="color:#8E3A24;font-weight:600;padding:8px 0">Ver no Behance</a></div>
+    <p style="margin:0;max-width:64ch;font-size:18px">Bem-vindos a uma jornada emocionante pelas entranhas das pequenas cidades e sua busca pela sustentabilidade! A urbanização mundial pode ter começado a ganhar destaque lá em 1950, mas no Brasil, a história tomou um caminho único e, digamos, não tão harmonioso. Aqui, testemunhamos uma das transições urbanas mais vertiginosas da história, com cidades crescendo e se transformando em ritmo acelerado, nem sempre alinhado às suas próprias necessidades e realidades.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Nesse cenário de expansão desenfreada, surgiram sérios problemas ambientais, e as cidades se estenderam em busca de um desenvolvimento econômico, muitas vezes sem considerar as consequências. É como se estivéssemos construindo o quebra-cabeça da urbanização sem ter todas as peças.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Mas, espere, há uma luz no fim do túnel (ou melhor, no final da rua da cidade)! Os indicadores, essas ferramentas mágicas, estão aqui para salvar o dia. Eles são como a bússola que orienta as cidades em seu trajeto tumultuado em direção à sustentabilidade. Eles nos mostram o caminho, apontam onde estamos indo bem e onde precisamos melhorar.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Agora, imagine levar essa jornada para as pequenas cidades, onde os desafios podem ser ainda mais complexos. A falta de políticas públicas específicas para essas localidades pode levá-las à estagnação e até mesmo ao declínio demográfico. É aí que nosso projeto entra em cena, com o objetivo audacioso de criar e aplicar indicadores urbanos e ambientais, de forma participativa, adaptando ferramentas globais para a realidade local.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Nossa área de estudo é a pitoresca Sede do município do Conde, no litoral sul da Paraíba, uma pequena joia escondida a cerca de 22 quilômetros da agitação da capital, João Pessoa. Com uma população de cerca de 27.605 habitantes, este é o nosso laboratório de sustentabilidade.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">Nossa pesquisa é como uma receita de bolo científica, misturando quantidades generosas de abordagem quantitativa e qualitativa, com pitadas de pesquisa bibliográfica, documental, experimental e participativa. O resultado esperado? Indicadores urbanos e ambientais que sejam tão eficazes quanto um mapa do tesouro, medindo a sustentabilidade em todas as suas dimensões.</p>
+    <p style="margin:0;max-width:64ch;font-size:18px">E o melhor de tudo? Acreditamos que nossa metodologia pode ser uma bússola valiosa para outras pequenas cidades que enfrentam desafios semelhantes. Portanto, enquanto navegamos pelo mundo cartográfico da sustentabilidade, lembre-se de que cada pequena cidade tem seu próprio mapa a ser desenhado e que, com a ajuda dos indicadores certos, o caminho para um futuro mais sustentável está ao alcance de todos.</p>
+    <button type="button" class="pagina" aria-label="Ampliar: Conde (PB): localização da área de estudo"><img draggable="false" src="imagens/causos/pequenas-cidades-01-area-de-estudo.webp" alt="Conde (PB): localização da área de estudo" loading="lazy"></button>
+    <div style="border-left:8px solid #7A7F33;padding-left:16px;font-size:15px"><strong style="display:block">Referências</strong><span style="display:block">SILVA, Lilian Ferreira Cardoso da. <strong>Indicadores de sustentabilidade urbana para pequenos municípios brasileiros</strong>: uma abordagem participativa em Conde/PB. 2025. Tese (Doutorado em Desenvolvimento e Meio Ambiente) – Universidade Federal da Paraíba, João Pessoa, 2025. Disponível em: https://repositorio.ufpb.br/jspui/handle/123456789/36347. Acesso em: 30 dez. 2026.</span><span style="display:block;margin-top:10px">SILVA, Lilian Ferreira Cardoso da; LIMA, Eduardo Rodrigues Viana de; SILVEIRA, José Augusto Ribeiro da. <strong>Sistema de indicadores de sustentabilidade urbana para pequenos municípios (SISU-PM)</strong>: proposição e aplicação no município de Conde-PB. João Pessoa: Editora UFPB, 2026. E-book. ISBN 978-65-5942-352-1. DOI: 10.22478/ufpb.1404. Disponível em: https://www.editora.ufpb.br/press5/index.php/UFPB/catalog/view/1404/1156/17710. Acesso em: 30 dez. 2026.</span><span style="display:block;margin-top:10px">SILVA, Lilian Ferreira Cardoso da; CÂNDIDO, Gesinaldo Ataíde; LIMA, Eduardo Rodrigues Viana de; SILVEIRA, José Augusto Ribeiro da. Sistema de indicadores de sustentabilidade urbana para pequenas cidades: proposição e aplicação no município do Conde/PB. <strong>Revista Nacional de Gerenciamento de Cidades</strong>, v. 12, n. 87, 2024. DOI: 10.17271/23188472128720245181. Disponível em: https://publicacoes.amigosdanatureza.org.br/index.php/gerenciamento_de_cidades/article/view/5181. Acesso em: 30 dez. 2026.</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px"><a class="claro" href="https://repositorio.ufpb.br/jspui/handle/123456789/36347" target="_blank" rel="noopener" style="color:#8E3A24;font-weight:600;padding:8px 0">Ler a tese</a><a class="claro" href="https://www.editora.ufpb.br/press5/index.php/UFPB/catalog/view/1404/1156/17710" target="_blank" rel="noopener" style="color:#8E3A24;font-weight:600;padding:8px 0">Ler o livro</a><a class="claro" href="https://publicacoes.amigosdanatureza.org.br/index.php/gerenciamento_de_cidades/article/view/5181" target="_blank" rel="noopener" style="color:#8E3A24;font-weight:600;padding:8px 0">Ler o artigo</a></div>
   </div>
+</dialog>
+<dialog id="ampliar" aria-label="Página ampliada" tabindex="-1" autofocus>
+  <img src="data:," alt="" draggable="false">
+  <button type="button" class="ant" aria-label="Imagem anterior">‹</button>
+  <button type="button" class="prox" aria-label="Próxima imagem">›</button>
 </dialog>
 <script>
 document.querySelectorAll('[data-abre]').forEach(function(c){c.addEventListener('click',function(){var d=document.getElementById(c.dataset.abre);d.showModal();d.scrollTop=0;});});
 document.querySelectorAll('dialog.causo').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)d.close();});});
+(function(){var a=document.getElementById('ampliar'),g=a.querySelector('img'),lista=[],n=0,x=null;
+function mostra(k){n=(k+lista.length)%lista.length;g.src=lista[n].src;g.alt=lista[n].alt;}
+document.querySelectorAll('.pagina').forEach(function(b){b.addEventListener('click',function(){lista=[].slice.call(b.closest('dialog').querySelectorAll('.pagina img'));mostra(lista.indexOf(b.querySelector('img')));a.showModal();a.focus();});});
+a.querySelector('.ant').addEventListener('click',function(){mostra(n-1);});
+a.querySelector('.prox').addEventListener('click',function(){mostra(n+1);});
+a.addEventListener('click',function(e){if(e.target===a||e.target===g)a.close();});
+a.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')mostra(n-1);if(e.key==='ArrowRight')mostra(n+1);});
+a.addEventListener('touchstart',function(e){x=e.touches.length===1?e.touches[0].clientX:null;},{passive:true});
+a.addEventListener('touchend',function(e){if(x===null)return;var d=e.changedTouches[0].clientX-x;x=null;if(Math.abs(d)>50)mostra(n+(d<0?1:-1));});
+document.addEventListener('contextmenu',function(e){if(e.target.closest('.pagina, #ampliar'))e.preventDefault();});})();
 </script>
 </body>
 </html>
